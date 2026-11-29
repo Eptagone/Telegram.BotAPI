@@ -11,16 +11,10 @@ Feel free to use and/or modify the script for your own needs.
 
 ## Usage
 
-```bash
-# Linux/Mac
-main.csx
+```pwsh
+dotnet run main.cs
 # or with output directory
-main.csx <output-directory>
-
-# Windows
-dotnet script main.csx
-# or with output directory
-dotnet script main.csx <output-directory>
+dotnet run main.cs <output-directory>
 ```
 
 > **Note:** If you don't specify an output directory, the script will generate the code in a `publish` folder.
