@@ -44,6 +44,20 @@ public sealed class CommandParserTests
     }
 
     [Theory]
+    [InlineData("/note first line\nsecond line", "note", "first line\nsecond line")]
+    [InlineData("/note@robert\nfirst line\nsecond line", "note", "first line\nsecond line")]
+    public void ParseMultilineParameters(
+        string text,
+        string expectedCommandName,
+        string expectedParameters
+    )
+    {
+        var (commandName, parameters, _) = BotCommandParser.Parse(text);
+        Assert.Equal(expectedCommandName, commandName);
+        Assert.Equal(expectedParameters, parameters);
+    }
+
+    [Theory]
     [InlineData(@"Hello world")]
     [InlineData(@"A cat driver")]
     [InlineData(@"!badcommand")]

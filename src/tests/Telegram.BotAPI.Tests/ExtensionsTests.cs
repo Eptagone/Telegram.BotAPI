@@ -3,6 +3,8 @@
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
 using Telegram.BotAPI.Extensions;
 using Telegram.BotAPI.GettingUpdates;
 
@@ -52,5 +54,77 @@ public sealed class ExtensionsTests
             @"[[{""text"":""Google"",""url"":""https://www.google.com""},{""text"":""Callback"",""callback_data"":""callback""},{""text"":""WebApp"",""web_app"":{""url"":""https://www.google.com""}},{""text"":""Login"",""login_url"":{""url"":""https://www.google.com""}}],[{""text"":""Google"",""url"":""https://www.google.com""}]]",
             json
         );
+    }
+
+    [Theory]
+    [InlineData("/note first line\nsecond line", 0, "note", "first line\nsecond line")]
+    [InlineData("Use /help to see the commands", 4, null, null)]
+    public async Task HandleCommandMessage(
+        string text,
+        int commandOffset,
+        string? expectedCommandName,
+        string? expectedArgs
+    )
+    {
+        var update = new Update
+        {
+            UpdateId = 1,
+            Message = new Message
+            {
+                MessageId = 1,
+                Date = 1,
+                Chat = new Chat { Id = 1, Type = "private" },
+                Text = text,
+                Entities =
+                [
+                    new MessageEntity
+                    {
+                        Type = "bot_command",
+                        Offset = commandOffset,
+                        Length = 5,
+                    },
+                ],
+            },
+        };
+
+        var handler = new CommandRecorder();
+        handler.OnUpdate(update);
+        Assert.Null(handler.Exception);
+        Assert.Equal(expectedCommandName, handler.CommandName);
+        Assert.Equal(expectedArgs, handler.Args);
+
+        var asyncHandler = new CommandRecorder();
+        await asyncHandler.OnUpdateAsync(update);
+        Assert.Null(asyncHandler.Exception);
+        Assert.Equal(expectedCommandName, asyncHandler.CommandName);
+        Assert.Equal(expectedArgs, asyncHandler.Args);
+    }
+
+    private sealed class CommandRecorder : SimpleUpdateHandlerBase
+    {
+        public string? CommandName { get; private set; }
+        public string? Args { get; private set; }
+        public Exception? Exception { get; private set; }
+
+        protected override Task OnCommandAsync(
+            Message message,
+            string commandName,
+            string args,
+            CancellationToken cancellationToken = default
+        )
+        {
+            this.CommandName = commandName;
+            this.Args = args;
+            return Task.CompletedTask;
+        }
+
+        protected override Task OnExceptionAsync(
+            Exception exp,
+            CancellationToken cancellationToken = default
+        )
+        {
+            this.Exception = exp;
+            return Task.CompletedTask;
+        }
     }
 }

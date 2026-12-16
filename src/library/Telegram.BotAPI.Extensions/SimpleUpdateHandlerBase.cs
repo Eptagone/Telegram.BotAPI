@@ -268,9 +268,12 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             ?? false
         )
         {
-            var (commandName, args, username) = BotCommandParser.Parse(
-                message.Text ?? message.Caption ?? string.Empty
-            );
+            if (!BotCommandParser.TryParse(message, out var command))
+            {
+                return;
+            }
+
+            var (commandName, args, username) = command;
             if (
                 !string.IsNullOrEmpty(this.cmdBotUserName)
                 && !string.IsNullOrEmpty(username)
@@ -300,9 +303,12 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             ?? false
         )
         {
-            var (commandName, args, username) = BotCommandParser.Parse(
-                message.Text ?? message.Caption ?? string.Empty
-            );
+            if (!BotCommandParser.TryParse(message, out var command))
+            {
+                return Task.CompletedTask;
+            }
+
+            var (commandName, args, username) = command;
             if (
                 !string.IsNullOrEmpty(this.cmdBotUserName)
                 && !string.IsNullOrEmpty(username)

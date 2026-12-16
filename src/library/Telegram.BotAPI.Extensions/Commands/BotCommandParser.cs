@@ -10,7 +10,7 @@ public static class BotCommandParser
 {
     private static readonly Regex pattern = new(
         @"^\/(?<cmd>\w+)(?:@(?<username>[^\s]+))?(?:\s+(?<params>.+))?$",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.Singleline
     );
 
     /// <summary>
