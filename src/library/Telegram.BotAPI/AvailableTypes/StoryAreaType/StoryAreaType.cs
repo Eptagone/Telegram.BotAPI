@@ -17,7 +17,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(StoryAreaTypeConverter))]
-public abstract class StoryAreaType
+public abstract partial class StoryAreaType
 {
     /// <summary>
     /// Type of the area

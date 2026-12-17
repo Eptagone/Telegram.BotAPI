@@ -20,6 +20,6 @@ namespace Telegram.BotAPI.InlineMode;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InputMessageContentConverter))]
-public abstract class InputMessageContent
+public abstract partial class InputMessageContent
 {
 }

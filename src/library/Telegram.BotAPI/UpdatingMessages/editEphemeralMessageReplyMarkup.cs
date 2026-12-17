@@ -52,7 +52,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageReplyMarkup(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageReplyMarkup(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageReplyMarkupAsync(chatId, receiverUserId, ephemeralMessageId, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -67,7 +67,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageReplyMarkupAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageReplyMarkupAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -99,7 +99,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageReplyMarkup(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageReplyMarkup(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageReplyMarkupAsync(chatId, receiverUserId, ephemeralMessageId, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -114,7 +114,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageReplyMarkupAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageReplyMarkupAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

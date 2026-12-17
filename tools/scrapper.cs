@@ -337,26 +337,6 @@ static class Scrapper
             typeGroups.Count()
         );
 
-        // Temporary fix
-        var InputPollMedia = typeGroups.First(g => g.Name == "InputPollMedia");
-        var InputPollOptionMedia = typeGroups.First(g => g.Name == "InputPollOptionMedia");
-        var InputMedia = typeGroups.First(g => g.Name == "InputMedia");
-        InputMedia = new TelegramTypeGroup(
-            InputMedia.SectionName,
-            InputMedia.Name,
-            InputMedia.Description,
-            InputMedia.Types.Union(InputPollMedia.Types).Union(InputPollOptionMedia.Types)
-        );
-
-        typeGroups = typeGroups
-            .Where(g =>
-                !new string[] { "InputPollMedia", "InputPollOptionMedia", "InputMedia" }.Contains(
-                    g.Name
-                )
-            )
-            .Append(InputMedia)
-            .ToList();
-
         return new BotApiDefinitions(types, methods, typeGroups);
     }
 

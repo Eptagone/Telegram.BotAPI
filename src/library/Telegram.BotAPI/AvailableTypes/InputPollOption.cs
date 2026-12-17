@@ -2,8 +2,6 @@
 // Licensed under the MIT License, See LICENCE in the project root for license information.
 //* This file is auto-generated. Don't edit it manually!
 
-using InputPollOptionMedia = Telegram.BotAPI.AvailableTypes.InputMedia;
-
 namespace Telegram.BotAPI.AvailableTypes;
 
 /// <summary>
@@ -42,5 +40,5 @@ public class InputPollOption
     /// Optional. Media added to the poll option
     /// </summary>
     [JsonPropertyName(PropertyNames.Media)]
-    public InputPollOptionMedia? Media { get; set; }
+    public IInputPollOptionMedia? Media { get; set; }
 }

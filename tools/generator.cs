@@ -7,8 +7,24 @@ using Humanizer;
 
 static class Generator
 {
-    public static void GenerateClasses(IEnumerable<ClassDefinition> classes, string outputPath)
+    /// <summary>
+    /// Marker written in every generated file. It is also used to detect stale generated files.
+    /// </summary>
+    const string AUTO_GENERATED_MARKER = "//* This file is auto-generated.";
+
+    public static void GenerateClasses(
+        IEnumerable<ClassDefinition> classes,
+        string outputPath,
+        bool clean = false
+    )
     {
+        if (clean && Directory.Exists(outputPath))
+        {
+            Console.WriteLine("Cleaning output folder {0}...", outputPath);
+            Directory.Delete(outputPath, true);
+        }
+
+        var writtenFiles = new List<string>();
         foreach (var @class in classes)
         {
             var builder = new StringBuilder();
@@ -16,11 +32,13 @@ static class Generator
             builder.AppendLine(
                 "// Licensed under the MIT License, See LICENCE in the project root for license information."
             );
-            builder.AppendLine("//* This file is auto-generated. Don't edit it manually!");
+            builder.AppendLine(AUTO_GENERATED_MARKER + " Don't edit it manually!");
             builder.AppendLine();
             var usings = @class.Usings.Where(u => u != @class.Namespace);
-            // if (@class.ClassType == ClassModelType.BaseModel && @class.Properties.Any())
-            if (@class.ClassType == ClassModelType.BaseModel)
+            if (
+                @class.ClassType == ClassModelType.BaseModel
+                || @class.ClassType == ClassModelType.BaseInterface
+            )
             {
                 builder.AppendLine($"using {ScriptConstants.PROJECT_NAME}.Converters;");
                 if (!usings.Any())
@@ -52,13 +70,15 @@ static class Generator
                     builder.AppendLine($"public static partial class {@class.Name}");
                     break;
                 case ClassModelType.BaseModel:
-                    //// If the class has properties, set a JSON converter
-                    // if (@class.Properties.Any())
-                    // {
-                    //    builder.AppendLine($"[JsonConverter(typeof({@class.Name}Converter))]");
-                    // }
-                    builder.AppendLine($"[JsonConverter(typeof({@class.Name}Converter))]");
-                    builder.AppendLine($"public abstract class {@class.Name}");
+                    builder.AppendLine($"[JsonConverter(typeof({ConverterName(@class)}))]");
+                    builder.AppendLine($"public abstract partial class {@class.Name}");
+                    break;
+                case ClassModelType.BaseInterface:
+                    builder.AppendLine($"[JsonConverter(typeof({ConverterName(@class)}))]");
+                    builder.AppendLine($"public interface {@class.Name}");
+                    break;
+                case ClassModelType.Converter:
+                    WriteConverter(builder, @class);
                     break;
                 default:
                     builder.Append($"public class {@class.Name}");
@@ -66,17 +86,23 @@ static class Generator
                         @class.ClassType == ClassModelType.MethodArgumentsWithAttachments
                             ? "AttachedFilesArgsBase"
                             : @class.BaseClass?.Name;
+                    var inheritance = new List<string>();
                     if (!string.IsNullOrEmpty(baseClassName))
                     {
-                        builder.AppendLine($" : {baseClassName}");
+                        inheritance.Add(baseClassName);
                     }
-                    else
+                    inheritance.AddRange(@class.Interfaces ?? []);
+                    if (inheritance.Any())
                     {
-                        builder.AppendLine();
+                        builder.Append($" : {string.Join(", ", inheritance)}");
                     }
+                    builder.AppendLine();
                     break;
             }
-            builder.AppendLine("{");
+            if (@class.ClassType != ClassModelType.Converter)
+            {
+                builder.AppendLine("{");
+            }
 
             // Render extension methods
             foreach (var method in @class.Methods)
@@ -307,7 +333,7 @@ static class Generator
                 );
             }
             // or properties
-            else
+            else if (@class.ClassType != ClassModelType.Converter)
             {
                 foreach (var prop in @class.Properties)
                 {
@@ -330,7 +356,13 @@ static class Generator
                     }
                     builder.AppendLine($"\t/// </summary>");
                     builder.AppendLine($"\t[JsonPropertyName(PropertyNames.{prop.Name})]");
-                    if (prop.IsAbstract)
+                    if (@class.ClassType == ClassModelType.BaseInterface)
+                    {
+                        // Interfaces don't support modifiers, null-forgiving operators nor default values.
+                        builder.Append($"\t{typeName} {WritePropName(prop.Name, @class)} {{ get; ");
+                        builder.AppendLine(prop.IsReadOnly ? $"}}" : $"set; }}");
+                    }
+                    else if (prop.IsAbstract)
                     {
                         builder.Append($"\tpublic abstract {typeName} {prop.Name} {{ get; ");
                         if (prop.IsReadOnly)
@@ -381,7 +413,10 @@ static class Generator
             }
 
             // Close the class
-            builder.AppendLine("}");
+            if (@class.ClassType != ClassModelType.Converter)
+            {
+                builder.AppendLine("}");
+            }
             // Build the final string
             var finalString = builder
                 .ToString()
@@ -409,6 +444,148 @@ static class Generator
             Console.Write("Writing file {0}...", filePath);
             File.WriteAllText(filePath, finalString);
             Console.WriteLine("Done!");
+            writtenFiles.Add(@class.FileName);
+        }
+
+        RemoveStaleGeneratedFiles(outputPath, writtenFiles);
+    }
+
+    /// <summary>
+    /// Returns the name of the JSON converter associated to a base model or interface.
+    /// </summary>
+    /// <param name="class">The base model or interface definition.</param>
+    static string ConverterName(ClassDefinition @class)
+    {
+        // Interfaces are named with an "I" prefix but their converters are named after the group.
+        var groupName =
+            @class.ClassType == ClassModelType.BaseInterface && @class.Name.StartsWith('I')
+                ? @class.Name.Substring(1)
+                : @class.Name;
+        return $"{groupName}Converter";
+    }
+
+    /// <summary>
+    /// Writes the body of a JSON converter class.
+    /// </summary>
+    /// <param name="builder">The string builder used to render the class.</param>
+    /// <param name="class">The converter class definition.</param>
+    static void WriteConverter(StringBuilder builder, ClassDefinition @class)
+    {
+        var targetName = @class.BaseClass?.Name ?? @class.Name;
+        var propertyName = @class.Properties.FirstOrDefault()?.Name ?? "Type";
+
+        builder.AppendLine(
+            $"public sealed class {@class.Name} : DiscriminatorJsonConverter<{targetName}>"
+        );
+        builder.AppendLine("{");
+        builder.AppendLine("\t/// <inheritdoc />");
+        builder.AppendLine($"\tpublic override string PropertyName => PropertyNames.{propertyName};");
+
+        // RichText values can also be plain strings or arrays of RichText.
+        if (targetName == "RichText")
+        {
+            builder.AppendLine();
+            builder.AppendLine("\t/// <inheritdoc/>");
+            builder.AppendLine(
+                "\tpublic override RichText? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>"
+            );
+            builder.AppendLine("\t\treader.TokenType switch");
+            builder.AppendLine("\t\t{");
+            builder.AppendLine(
+                "\t\t\tJsonTokenType.StartArray => new RichTextArray(JsonSerializer.Deserialize<RichText[]>(ref reader, options)!),"
+            );
+            builder.AppendLine(
+                "\t\t\tJsonTokenType.String => new RichTextPlainText(reader.GetString()!),"
+            );
+            builder.AppendLine(
+                "\t\t\tJsonTokenType.StartObject => base.Read(ref reader, typeToConvert, options),"
+            );
+            builder.AppendLine(
+                "\t\t\t_ => throw new JsonException($\"Failed to deserialize RichText. Unexpected token {reader.TokenType}\")"
+            );
+            builder.AppendLine("\t\t};");
+            builder.AppendLine();
+            builder.AppendLine("\t/// <inheritdoc/>");
+            builder.AppendLine(
+                "\tpublic override void Write(Utf8JsonWriter writer, RichText value, JsonSerializerOptions options)"
+            );
+            builder.AppendLine("\t{");
+            builder.AppendLine("\t\tif (value is RichTextArray array)");
+            builder.AppendLine("\t\t{");
+            builder.AppendLine(
+                "\t\t\tJsonSerializer.Serialize(writer, (IEnumerable<RichText>)array, options);"
+            );
+            builder.AppendLine("\t\t}");
+            builder.AppendLine("\t\telse if (value is RichTextPlainText plainText)");
+            builder.AppendLine("\t\t{");
+            builder.AppendLine("\t\t\tJsonSerializer.Serialize(writer, (string)plainText, options);");
+            builder.AppendLine("\t\t}");
+            builder.AppendLine("\t\telse");
+            builder.AppendLine("\t\t{");
+            builder.AppendLine("\t\t\tbase.Write(writer, value, options);");
+            builder.AppendLine("\t\t}");
+            builder.AppendLine("\t}");
+        }
+
+        builder.AppendLine("}");
+    }
+
+    /// <summary>
+    /// Deletes the generated files that weren't regenerated in this run.
+    /// </summary>
+    /// <param name="outputPath">The output folder.</param>
+    /// <param name="writtenFiles">The list of generated file names, relative to the output folder.</param>
+    static void RemoveStaleGeneratedFiles(string outputPath, IEnumerable<string> writtenFiles)
+    {
+        if (!Directory.Exists(outputPath))
+        {
+            return;
+        }
+        var expectedFiles = writtenFiles
+            .Select(f => f.Replace('\\', '/'))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var filePath in Directory.EnumerateFiles(
+            outputPath,
+            "*.cs",
+            SearchOption.AllDirectories
+        ))
+        {
+            string content;
+            try
+            {
+                content = File.ReadAllText(filePath);
+            }
+            catch (IOException)
+            {
+                continue;
+            }
+            // Only files that were generated in a previous run can be removed.
+            if (!content.Contains(AUTO_GENERATED_MARKER))
+            {
+                continue;
+            }
+            var relativePath = Path
+                .GetRelativePath(outputPath, filePath)
+                .Replace('\\', '/');
+            if (expectedFiles.Contains(relativePath))
+            {
+                continue;
+            }
+            Console.WriteLine("Removing stale file {0}", filePath);
+            File.Delete(filePath);
+        }
+
+        // Remove the folders left empty after the cleanup.
+        foreach (var directory in Directory
+            .GetDirectories(outputPath, "*", SearchOption.AllDirectories)
+            .OrderByDescending(d => d.Length)
+        )
+        {
+            if (!Directory.EnumerateFileSystemEntries(directory).Any())
+            {
+                Directory.Delete(directory);
+            }
         }
     }
 

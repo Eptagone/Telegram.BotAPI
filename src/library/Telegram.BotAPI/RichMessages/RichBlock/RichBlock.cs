@@ -36,7 +36,7 @@ namespace Telegram.BotAPI.RichMessages;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(RichBlockConverter))]
-public abstract class RichBlock
+public abstract partial class RichBlock
 {
     /// <summary>
     /// Type of the block

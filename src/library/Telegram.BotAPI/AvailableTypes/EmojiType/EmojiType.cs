@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(EmojiTypeConverter))]
-public abstract class EmojiType
+public abstract partial class EmojiType
 {
     /// <summary>
     /// Type of the emoji

@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(ChatShareThemeConverter))]
-public abstract class ChatShareTheme
+public abstract partial class ChatShareTheme
 {
     /// <summary>
     /// Type of the theme

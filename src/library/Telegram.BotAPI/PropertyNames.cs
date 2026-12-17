@@ -274,7 +274,6 @@ public static partial class PropertyNames
     public const string ErrorMessage = "error_message";
     public const string Errors = "errors";
     public const string ExcludeFromBlockchain = "exclude_from_blockchain";
-    public const string ExcludeLimited = "exclude_limited";
     public const string ExcludeLimitedNonUpgradable = "exclude_limited_non_upgradable";
     public const string ExcludeLimitedUpgradable = "exclude_limited_upgradable";
     public const string ExcludeSaved = "exclude_saved";
@@ -358,8 +357,7 @@ public static partial class PropertyNames
     public const string HasPrivateForwards = "has_private_forwards";
     public const string HasProtectedContent = "has_protected_content";
     public const string HasPublicWinners = "has_public_winners";
-    public const string HasRestrictedVoiceAndVideoMessages =
-        "has_restricted_voice_and_video_messages";
+    public const string HasRestrictedVoiceAndVideoMessages = "has_restricted_voice_and_video_messages";
     public const string HasSpoiler = "has_spoiler";
     public const string HasTopicSidebar = "has_topic_sidebar";
     public const string HasTopicsEnabled = "has_topics_enabled";

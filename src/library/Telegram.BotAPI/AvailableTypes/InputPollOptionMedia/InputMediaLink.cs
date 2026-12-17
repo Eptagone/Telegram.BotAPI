@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents an HTTP link to be sent.
 /// </summary>
-public class InputMediaLink : InputMedia
+public class InputMediaLink : IInputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaLink"/> class.
@@ -22,7 +22,7 @@ public class InputMediaLink : InputMedia
     /// Type of the media, must be <em>link</em>
     /// </summary>
     [JsonPropertyName(PropertyNames.Type)]
-    public override string Type => "link";
+    public string Type => "link";
 
     /// <summary>
     /// HTTP URL of the link

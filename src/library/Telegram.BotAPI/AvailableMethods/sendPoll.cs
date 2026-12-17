@@ -3,7 +3,6 @@
 //* This file is auto-generated. Don't edit it manually!
 
 using Telegram.BotAPI.AvailableTypes;
-using InputPollMedia = Telegram.BotAPI.AvailableTypes.InputMedia;
 
 namespace Telegram.BotAPI.AvailableMethods;
 
@@ -32,11 +31,7 @@ public static partial class AvailableMethodsExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> SendPollAsync(
-        this ITelegramBotClient client,
-        SendPollArgs args,
-        CancellationToken cancellationToken = default
-    )
+    public static Task<Message> SendPollAsync(this ITelegramBotClient client, SendPollArgs args, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -84,85 +79,12 @@ public static partial class AvailableMethodsExtensions
     /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
     /// <param name="replyParameters">Description of the message to reply to</param>
     /// <param name="replyMarkup">Additional interface options. A JSON-serialized object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="files">The files to upload.</param>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message SendPoll(
-        this ITelegramBotClient client,
-        long chatId,
-        string question,
-        IEnumerable<InputPollOption> options,
-        string? businessConnectionId = null,
-        int? messageThreadId = null,
-        string? questionParseMode = null,
-        IEnumerable<MessageEntity>? questionEntities = null,
-        bool? isAnonymous = null,
-        string? type = null,
-        bool? allowsMultipleAnswers = null,
-        bool? allowsRevoting = null,
-        bool? shuffleOptions = null,
-        bool? allowAddingOptions = null,
-        bool? hideResultsUntilCloses = null,
-        bool? membersOnly = null,
-        IEnumerable<string>? countryCodes = null,
-        IEnumerable<int>? correctOptionIds = null,
-        string? explanation = null,
-        string? explanationParseMode = null,
-        IEnumerable<MessageEntity>? explanationEntities = null,
-        InputPollMedia? explanationMedia = null,
-        int? openPeriod = null,
-        int? closeDate = null,
-        bool? isClosed = null,
-        string? description = null,
-        string? descriptionParseMode = null,
-        IEnumerable<MessageEntity>? descriptionEntities = null,
-        InputPollMedia? media = null,
-        bool? disableNotification = null,
-        bool? protectContent = null,
-        bool? allowPaidBroadcast = null,
-        string? messageEffectId = null,
-        ReplyParameters? replyParameters = null,
-        ReplyMarkup? replyMarkup = null
-    ) =>
-        client
-            .SendPollAsync(
-                chatId,
-                question,
-                options,
-                businessConnectionId,
-                messageThreadId,
-                questionParseMode,
-                questionEntities,
-                isAnonymous,
-                type,
-                allowsMultipleAnswers,
-                allowsRevoting,
-                shuffleOptions,
-                allowAddingOptions,
-                hideResultsUntilCloses,
-                membersOnly,
-                countryCodes,
-                correctOptionIds,
-                explanation,
-                explanationParseMode,
-                explanationEntities,
-                explanationMedia,
-                openPeriod,
-                closeDate,
-                isClosed,
-                description,
-                descriptionParseMode,
-                descriptionEntities,
-                media,
-                disableNotification,
-                protectContent,
-                allowPaidBroadcast,
-                messageEffectId,
-                replyParameters,
-                replyMarkup
-            )
-            .GetAwaiter()
-            .GetResult();
+    public static Message SendPoll(this ITelegramBotClient client, long chatId, string question, IEnumerable<InputPollOption> options, string? businessConnectionId = null, int? messageThreadId = null, string? questionParseMode = null, IEnumerable<MessageEntity>? questionEntities = null, bool? isAnonymous = null, string? type = null, bool? allowsMultipleAnswers = null, bool? allowsRevoting = null, bool? shuffleOptions = null, bool? allowAddingOptions = null, bool? hideResultsUntilCloses = null, bool? membersOnly = null, IEnumerable<string>? countryCodes = null, IEnumerable<int>? correctOptionIds = null, string? explanation = null, string? explanationParseMode = null, IEnumerable<MessageEntity>? explanationEntities = null, IInputPollMedia? explanationMedia = null, int? openPeriod = null, int? closeDate = null, bool? isClosed = null, string? description = null, string? descriptionParseMode = null, IEnumerable<MessageEntity>? descriptionEntities = null, IInputPollMedia? media = null, bool? disableNotification = null, bool? protectContent = null, bool? allowPaidBroadcast = null, string? messageEffectId = null, ReplyParameters? replyParameters = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
+        client.SendPollAsync(chatId, question, options, businessConnectionId, messageThreadId, questionParseMode, questionEntities, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup, files).GetAwaiter().GetResult();
 
     /// <summary>
     /// Use this method to send a native poll. On success, the sent <see cref="Message"/> is returned.
@@ -202,48 +124,12 @@ public static partial class AvailableMethodsExtensions
     /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
     /// <param name="replyParameters">Description of the message to reply to</param>
     /// <param name="replyMarkup">Additional interface options. A JSON-serialized object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="files">The files to upload.</param>
     /// <param name="cancellationToken">The cancellation token to cancel operation.</param>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> SendPollAsync(
-        this ITelegramBotClient client,
-        long chatId,
-        string question,
-        IEnumerable<InputPollOption> options,
-        string? businessConnectionId = null,
-        int? messageThreadId = null,
-        string? questionParseMode = null,
-        IEnumerable<MessageEntity>? questionEntities = null,
-        bool? isAnonymous = null,
-        string? type = null,
-        bool? allowsMultipleAnswers = null,
-        bool? allowsRevoting = null,
-        bool? shuffleOptions = null,
-        bool? allowAddingOptions = null,
-        bool? hideResultsUntilCloses = null,
-        bool? membersOnly = null,
-        IEnumerable<string>? countryCodes = null,
-        IEnumerable<int>? correctOptionIds = null,
-        string? explanation = null,
-        string? explanationParseMode = null,
-        IEnumerable<MessageEntity>? explanationEntities = null,
-        InputPollMedia? explanationMedia = null,
-        int? openPeriod = null,
-        int? closeDate = null,
-        bool? isClosed = null,
-        string? description = null,
-        string? descriptionParseMode = null,
-        IEnumerable<MessageEntity>? descriptionEntities = null,
-        InputPollMedia? media = null,
-        bool? disableNotification = null,
-        bool? protectContent = null,
-        bool? allowPaidBroadcast = null,
-        string? messageEffectId = null,
-        ReplyParameters? replyParameters = null,
-        ReplyMarkup? replyMarkup = null,
-        CancellationToken cancellationToken = default
-    )
+    public static Task<Message> SendPollAsync(this ITelegramBotClient client, long chatId, string question, IEnumerable<InputPollOption> options, string? businessConnectionId = null, int? messageThreadId = null, string? questionParseMode = null, IEnumerable<MessageEntity>? questionEntities = null, bool? isAnonymous = null, string? type = null, bool? allowsMultipleAnswers = null, bool? allowsRevoting = null, bool? shuffleOptions = null, bool? allowAddingOptions = null, bool? hideResultsUntilCloses = null, bool? membersOnly = null, IEnumerable<string>? countryCodes = null, IEnumerable<int>? correctOptionIds = null, string? explanation = null, string? explanationParseMode = null, IEnumerable<MessageEntity>? explanationEntities = null, IInputPollMedia? explanationMedia = null, int? openPeriod = null, int? closeDate = null, bool? isClosed = null, string? description = null, string? descriptionParseMode = null, IEnumerable<MessageEntity>? descriptionEntities = null, IInputPollMedia? media = null, bool? disableNotification = null, bool? protectContent = null, bool? allowPaidBroadcast = null, string? messageEffectId = null, ReplyParameters? replyParameters = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -253,11 +139,8 @@ public static partial class AvailableMethodsExtensions
         var args = new Dictionary<string, object>()
         {
             { PropertyNames.ChatId, chatId },
-            {
-                PropertyNames.Question,
-                question ?? throw new ArgumentNullException(nameof(question))
-            },
-            { PropertyNames.Options, options ?? throw new ArgumentNullException(nameof(options)) },
+            { PropertyNames.Question, question ?? throw new ArgumentNullException(nameof(question)) },
+            { PropertyNames.Options, options ?? throw new ArgumentNullException(nameof(options)) }
         };
         if (businessConnectionId is not null)
         {
@@ -382,6 +265,13 @@ public static partial class AvailableMethodsExtensions
         if (replyMarkup is not null)
         {
             args.Add(PropertyNames.ReplyMarkup, replyMarkup);
+        }
+        if (files is not null)
+        {
+            foreach (var file in files)
+            {
+                args.Add(file.Key, file.Value);
+            }
         }
 
         return client.CallMethodAsync<Message>(MethodNames.SendPoll, args, cancellationToken);
@@ -425,85 +315,12 @@ public static partial class AvailableMethodsExtensions
     /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
     /// <param name="replyParameters">Description of the message to reply to</param>
     /// <param name="replyMarkup">Additional interface options. A JSON-serialized object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="files">The files to upload.</param>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message SendPoll(
-        this ITelegramBotClient client,
-        string chatId,
-        string question,
-        IEnumerable<InputPollOption> options,
-        string? businessConnectionId = null,
-        int? messageThreadId = null,
-        string? questionParseMode = null,
-        IEnumerable<MessageEntity>? questionEntities = null,
-        bool? isAnonymous = null,
-        string? type = null,
-        bool? allowsMultipleAnswers = null,
-        bool? allowsRevoting = null,
-        bool? shuffleOptions = null,
-        bool? allowAddingOptions = null,
-        bool? hideResultsUntilCloses = null,
-        bool? membersOnly = null,
-        IEnumerable<string>? countryCodes = null,
-        IEnumerable<int>? correctOptionIds = null,
-        string? explanation = null,
-        string? explanationParseMode = null,
-        IEnumerable<MessageEntity>? explanationEntities = null,
-        InputPollMedia? explanationMedia = null,
-        int? openPeriod = null,
-        int? closeDate = null,
-        bool? isClosed = null,
-        string? description = null,
-        string? descriptionParseMode = null,
-        IEnumerable<MessageEntity>? descriptionEntities = null,
-        InputPollMedia? media = null,
-        bool? disableNotification = null,
-        bool? protectContent = null,
-        bool? allowPaidBroadcast = null,
-        string? messageEffectId = null,
-        ReplyParameters? replyParameters = null,
-        ReplyMarkup? replyMarkup = null
-    ) =>
-        client
-            .SendPollAsync(
-                chatId,
-                question,
-                options,
-                businessConnectionId,
-                messageThreadId,
-                questionParseMode,
-                questionEntities,
-                isAnonymous,
-                type,
-                allowsMultipleAnswers,
-                allowsRevoting,
-                shuffleOptions,
-                allowAddingOptions,
-                hideResultsUntilCloses,
-                membersOnly,
-                countryCodes,
-                correctOptionIds,
-                explanation,
-                explanationParseMode,
-                explanationEntities,
-                explanationMedia,
-                openPeriod,
-                closeDate,
-                isClosed,
-                description,
-                descriptionParseMode,
-                descriptionEntities,
-                media,
-                disableNotification,
-                protectContent,
-                allowPaidBroadcast,
-                messageEffectId,
-                replyParameters,
-                replyMarkup
-            )
-            .GetAwaiter()
-            .GetResult();
+    public static Message SendPoll(this ITelegramBotClient client, string chatId, string question, IEnumerable<InputPollOption> options, string? businessConnectionId = null, int? messageThreadId = null, string? questionParseMode = null, IEnumerable<MessageEntity>? questionEntities = null, bool? isAnonymous = null, string? type = null, bool? allowsMultipleAnswers = null, bool? allowsRevoting = null, bool? shuffleOptions = null, bool? allowAddingOptions = null, bool? hideResultsUntilCloses = null, bool? membersOnly = null, IEnumerable<string>? countryCodes = null, IEnumerable<int>? correctOptionIds = null, string? explanation = null, string? explanationParseMode = null, IEnumerable<MessageEntity>? explanationEntities = null, IInputPollMedia? explanationMedia = null, int? openPeriod = null, int? closeDate = null, bool? isClosed = null, string? description = null, string? descriptionParseMode = null, IEnumerable<MessageEntity>? descriptionEntities = null, IInputPollMedia? media = null, bool? disableNotification = null, bool? protectContent = null, bool? allowPaidBroadcast = null, string? messageEffectId = null, ReplyParameters? replyParameters = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
+        client.SendPollAsync(chatId, question, options, businessConnectionId, messageThreadId, questionParseMode, questionEntities, isAnonymous, type, allowsMultipleAnswers, allowsRevoting, shuffleOptions, allowAddingOptions, hideResultsUntilCloses, membersOnly, countryCodes, correctOptionIds, explanation, explanationParseMode, explanationEntities, explanationMedia, openPeriod, closeDate, isClosed, description, descriptionParseMode, descriptionEntities, media, disableNotification, protectContent, allowPaidBroadcast, messageEffectId, replyParameters, replyMarkup, files).GetAwaiter().GetResult();
 
     /// <summary>
     /// Use this method to send a native poll. On success, the sent <see cref="Message"/> is returned.
@@ -543,48 +360,12 @@ public static partial class AvailableMethodsExtensions
     /// <param name="messageEffectId">Unique identifier of the message effect to be added to the message; for private chats only</param>
     /// <param name="replyParameters">Description of the message to reply to</param>
     /// <param name="replyMarkup">Additional interface options. A JSON-serialized object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.</param>
+    /// <param name="files">The files to upload.</param>
     /// <param name="cancellationToken">The cancellation token to cancel operation.</param>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> SendPollAsync(
-        this ITelegramBotClient client,
-        string chatId,
-        string question,
-        IEnumerable<InputPollOption> options,
-        string? businessConnectionId = null,
-        int? messageThreadId = null,
-        string? questionParseMode = null,
-        IEnumerable<MessageEntity>? questionEntities = null,
-        bool? isAnonymous = null,
-        string? type = null,
-        bool? allowsMultipleAnswers = null,
-        bool? allowsRevoting = null,
-        bool? shuffleOptions = null,
-        bool? allowAddingOptions = null,
-        bool? hideResultsUntilCloses = null,
-        bool? membersOnly = null,
-        IEnumerable<string>? countryCodes = null,
-        IEnumerable<int>? correctOptionIds = null,
-        string? explanation = null,
-        string? explanationParseMode = null,
-        IEnumerable<MessageEntity>? explanationEntities = null,
-        InputPollMedia? explanationMedia = null,
-        int? openPeriod = null,
-        int? closeDate = null,
-        bool? isClosed = null,
-        string? description = null,
-        string? descriptionParseMode = null,
-        IEnumerable<MessageEntity>? descriptionEntities = null,
-        InputPollMedia? media = null,
-        bool? disableNotification = null,
-        bool? protectContent = null,
-        bool? allowPaidBroadcast = null,
-        string? messageEffectId = null,
-        ReplyParameters? replyParameters = null,
-        ReplyMarkup? replyMarkup = null,
-        CancellationToken cancellationToken = default
-    )
+    public static Task<Message> SendPollAsync(this ITelegramBotClient client, string chatId, string question, IEnumerable<InputPollOption> options, string? businessConnectionId = null, int? messageThreadId = null, string? questionParseMode = null, IEnumerable<MessageEntity>? questionEntities = null, bool? isAnonymous = null, string? type = null, bool? allowsMultipleAnswers = null, bool? allowsRevoting = null, bool? shuffleOptions = null, bool? allowAddingOptions = null, bool? hideResultsUntilCloses = null, bool? membersOnly = null, IEnumerable<string>? countryCodes = null, IEnumerable<int>? correctOptionIds = null, string? explanation = null, string? explanationParseMode = null, IEnumerable<MessageEntity>? explanationEntities = null, IInputPollMedia? explanationMedia = null, int? openPeriod = null, int? closeDate = null, bool? isClosed = null, string? description = null, string? descriptionParseMode = null, IEnumerable<MessageEntity>? descriptionEntities = null, IInputPollMedia? media = null, bool? disableNotification = null, bool? protectContent = null, bool? allowPaidBroadcast = null, string? messageEffectId = null, ReplyParameters? replyParameters = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -594,11 +375,8 @@ public static partial class AvailableMethodsExtensions
         var args = new Dictionary<string, object>()
         {
             { PropertyNames.ChatId, chatId ?? throw new ArgumentNullException(nameof(chatId)) },
-            {
-                PropertyNames.Question,
-                question ?? throw new ArgumentNullException(nameof(question))
-            },
-            { PropertyNames.Options, options ?? throw new ArgumentNullException(nameof(options)) },
+            { PropertyNames.Question, question ?? throw new ArgumentNullException(nameof(question)) },
+            { PropertyNames.Options, options ?? throw new ArgumentNullException(nameof(options)) }
         };
         if (businessConnectionId is not null)
         {
@@ -723,6 +501,13 @@ public static partial class AvailableMethodsExtensions
         if (replyMarkup is not null)
         {
             args.Add(PropertyNames.ReplyMarkup, replyMarkup);
+        }
+        if (files is not null)
+        {
+            foreach (var file in files)
+            {
+                args.Add(file.Key, file.Value);
+            }
         }
 
         return client.CallMethodAsync<Message>(MethodNames.SendPoll, args, cancellationToken);

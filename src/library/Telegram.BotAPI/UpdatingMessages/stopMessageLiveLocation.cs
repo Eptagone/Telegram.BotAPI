@@ -52,7 +52,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message StopMessageLiveLocation(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null) =>
+    public static Message StopMessageLiveLocation(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.StopMessageLiveLocationAsync(chatId, messageId, businessConnectionId, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -67,7 +67,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> StopMessageLiveLocationAsync(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> StopMessageLiveLocationAsync(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -102,7 +102,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message StopMessageLiveLocation(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null) =>
+    public static Message StopMessageLiveLocation(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.StopMessageLiveLocationAsync(chatId, messageId, businessConnectionId, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -117,7 +117,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> StopMessageLiveLocationAsync(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> StopMessageLiveLocationAsync(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -151,7 +151,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool StopMessageLiveLocation(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null) =>
+    public static bool StopMessageLiveLocation(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.StopMessageLiveLocationAsync(inlineMessageId, businessConnectionId, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -165,7 +165,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> StopMessageLiveLocationAsync(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> StopMessageLiveLocationAsync(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

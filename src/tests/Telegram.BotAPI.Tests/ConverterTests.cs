@@ -239,4 +239,78 @@ public sealed class ConverterTests(ITestOutputHelper outputHelper)
         );
         Assert.Equal(rawText, JsonSerializer.Serialize(stateAgain, options));
     }
+
+    [Theory]
+    [InlineData("""{"type":"photo","media":"attach://photo"}""", typeof(InputMediaPhoto))]
+    [InlineData("""{"type":"venue","latitude":1.5,"longitude":2.5,"title":"T","address":"A"}""", typeof(InputMediaVenue))]
+    public void DeserializeInputPollMedia(string json, Type expectedType)
+    {
+        var media = JsonSerializer.Deserialize<IInputPollMedia>(json);
+        Assert.IsType(expectedType, media);
+        if (media is InputMediaPhoto photo)
+        {
+            Assert.Equal("attach://photo", photo.Media);
+        }
+    }
+
+    [Theory]
+    [InlineData("""{"type":"sticker","media":"attach://sticker"}""", typeof(InputMediaSticker))]
+    [InlineData("""{"type":"link","url":"https://example.com"}""", typeof(InputMediaLink))]
+    public void DeserializeInputPollOptionMedia(string json, Type expectedType)
+    {
+        var media = JsonSerializer.Deserialize<IInputPollOptionMedia>(json);
+        Assert.IsType(expectedType, media);
+    }
+
+    [Fact]
+    public void PollMediaMembersImplementBothPollUnions()
+    {
+        var venue = new InputMediaVenue(1.5f, 2.5f, "Title", "Address");
+        Assert.IsAssignableFrom<IInputPollMedia>(venue);
+        Assert.IsAssignableFrom<IInputPollOptionMedia>(venue);
+        // A photo can be used as regular media, poll media and poll option media.
+        var photo = new InputMediaPhoto("attach://photo");
+        Assert.IsAssignableFrom<InputMedia>(photo);
+        Assert.IsAssignableFrom<IInputPollMedia>(photo);
+        Assert.IsAssignableFrom<IInputPollOptionMedia>(photo);
+    }
+
+    [Fact]
+    public void SerializeAndDeserializeSendPollArgsWithPollMedia()
+    {
+        var args = new SendPollArgs(777777, "Question", [new InputPollOption("Option A")])
+        {
+            ExplanationMedia = new InputMediaPhoto("attach://photo"),
+            Media = new InputMediaVenue(1.5f, 2.5f, "Title", "Address"),
+        };
+        args.Options.First().Media = new InputMediaSticker("attach://sticker");
+
+        var options = new JsonSerializerOptions
+        {
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        };
+        var rawText = JsonSerializer.Serialize(args, options);
+        this.outputHelper.WriteLine(rawText);
+        Assert.Contains("\"explanation_media\":{\"type\":\"photo\"", rawText);
+        Assert.Contains("\"media\":{\"type\":\"venue\"", rawText);
+        Assert.Contains("\"media\":{\"type\":\"sticker\"", rawText);
+
+        // The poll media unions are deserialized back into their concrete types.
+        using var document = JsonDocument.Parse(rawText);
+        var root = document.RootElement;
+        Assert.Equal(
+            "photo",
+            root.GetProperty("explanation_media").GetProperty("type").GetString()
+        );
+        Assert.Equal("venue", root.GetProperty("media").GetProperty("type").GetString());
+        Assert.Equal(
+            "sticker",
+            root.GetProperty("options")
+                .EnumerateArray()
+                .First()
+                .GetProperty("media")
+                .GetProperty("type")
+                .GetString()
+        );
+    }
 }

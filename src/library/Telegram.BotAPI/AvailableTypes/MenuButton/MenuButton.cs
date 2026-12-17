@@ -16,7 +16,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(MenuButtonConverter))]
-public abstract class MenuButton
+public abstract partial class MenuButton
 {
     /// <summary>
     /// Type of the button

@@ -15,7 +15,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(ChatBoostSourceConverter))]
-public abstract class ChatBoostSource
+public abstract partial class ChatBoostSource
 {
     /// <summary>
     /// Source of the boost

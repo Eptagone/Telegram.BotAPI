@@ -16,7 +16,7 @@ public class SendMediaGroupArgs : AttachedFilesArgsBase
     /// </summary>
     /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
     /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(long chatId, IEnumerable<InputMediaAudio> media)
+    public SendMediaGroupArgs(long chatId, IEnumerable<InputMedia> media)
     {
         this.ChatId = chatId;
         this.Media = media ?? throw new ArgumentNullException(nameof(media));
@@ -27,95 +27,7 @@ public class SendMediaGroupArgs : AttachedFilesArgsBase
     /// </summary>
     /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
     /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(long chatId, IEnumerable<InputMediaDocument> media)
-    {
-        this.ChatId = chatId;
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(long chatId, IEnumerable<InputMediaLivePhoto> media)
-    {
-        this.ChatId = chatId;
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(long chatId, IEnumerable<InputMediaPhoto> media)
-    {
-        this.ChatId = chatId;
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(long chatId, IEnumerable<InputMediaVideo> media)
-    {
-        this.ChatId = chatId;
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(string chatId, IEnumerable<InputMediaAudio> media)
-    {
-        this.ChatId = chatId ?? throw new ArgumentNullException(nameof(chatId));
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(string chatId, IEnumerable<InputMediaDocument> media)
-    {
-        this.ChatId = chatId ?? throw new ArgumentNullException(nameof(chatId));
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(string chatId, IEnumerable<InputMediaLivePhoto> media)
-    {
-        this.ChatId = chatId ?? throw new ArgumentNullException(nameof(chatId));
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(string chatId, IEnumerable<InputMediaPhoto> media)
-    {
-        this.ChatId = chatId ?? throw new ArgumentNullException(nameof(chatId));
-        this.Media = media ?? throw new ArgumentNullException(nameof(media));
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SendMediaGroupArgs"/> class.
-    /// </summary>
-    /// <param name="chatId">Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format <em>@username</em></param>
-    /// <param name="media">A JSON-serialized Array describing messages to be sent, must include 2-10 items</param>
-    public SendMediaGroupArgs(string chatId, IEnumerable<InputMediaVideo> media)
+    public SendMediaGroupArgs(string chatId, IEnumerable<InputMedia> media)
     {
         this.ChatId = chatId ?? throw new ArgumentNullException(nameof(chatId));
         this.Media = media ?? throw new ArgumentNullException(nameof(media));
@@ -149,7 +61,7 @@ public class SendMediaGroupArgs : AttachedFilesArgsBase
     /// A JSON-serialized Array describing messages to be sent, must include 2-10 items
     /// </summary>
     [JsonPropertyName(PropertyNames.Media)]
-    public object Media { get; set; }
+    public IEnumerable<InputMedia> Media { get; set; }
 
     /// <summary>
     /// Sends messages <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.

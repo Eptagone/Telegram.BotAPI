@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(OwnedGiftConverter))]
-public abstract class OwnedGift
+public abstract partial class OwnedGift
 {
     /// <summary>
     /// Type of the gift

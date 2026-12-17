@@ -18,7 +18,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(ChatMemberConverter))]
-public abstract class ChatMember
+public abstract partial class ChatMember
 {
     /// <summary>
     /// The member's status in the chat

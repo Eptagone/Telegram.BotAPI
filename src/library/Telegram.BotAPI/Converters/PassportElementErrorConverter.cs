@@ -1,5 +1,6 @@
-﻿// Copyright (c) 2026 Quetzal Rivera.
+// Copyright (c) 2026 Quetzal Rivera.
 // Licensed under the MIT License, See LICENCE in the project root for license information.
+//* This file is auto-generated. Don't edit it manually!
 
 using Telegram.BotAPI.TelegramPassport;
 
@@ -11,5 +12,5 @@ namespace Telegram.BotAPI.Converters;
 public sealed class PassportElementErrorConverter : DiscriminatorJsonConverter<PassportElementError>
 {
     /// <inheritdoc />
-    public override string PropertyName => PropertyNames.Source;
+    public override string PropertyName => PropertyNames.Type;
 }

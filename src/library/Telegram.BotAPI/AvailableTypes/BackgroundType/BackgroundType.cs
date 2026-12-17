@@ -16,7 +16,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(BackgroundTypeConverter))]
-public abstract class BackgroundType
+public abstract partial class BackgroundType
 {
     /// <summary>
     /// Type of the background

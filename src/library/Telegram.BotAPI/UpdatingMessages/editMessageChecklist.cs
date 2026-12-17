@@ -53,7 +53,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageChecklist(this ITelegramBotClient client, string businessConnectionId, long chatId, int messageId, InputChecklist checklist, ReplyMarkup? replyMarkup = null) =>
+    public static Message EditMessageChecklist(this ITelegramBotClient client, string businessConnectionId, long chatId, int messageId, InputChecklist checklist, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditMessageChecklistAsync(businessConnectionId, chatId, messageId, checklist, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -69,7 +69,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageChecklistAsync(this ITelegramBotClient client, string businessConnectionId, long chatId, int messageId, InputChecklist checklist, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageChecklistAsync(this ITelegramBotClient client, string businessConnectionId, long chatId, int messageId, InputChecklist checklist, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -103,7 +103,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageChecklist(this ITelegramBotClient client, string businessConnectionId, string chatId, int messageId, InputChecklist checklist, ReplyMarkup? replyMarkup = null) =>
+    public static Message EditMessageChecklist(this ITelegramBotClient client, string businessConnectionId, string chatId, int messageId, InputChecklist checklist, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditMessageChecklistAsync(businessConnectionId, chatId, messageId, checklist, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -119,7 +119,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageChecklistAsync(this ITelegramBotClient client, string businessConnectionId, string chatId, int messageId, InputChecklist checklist, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageChecklistAsync(this ITelegramBotClient client, string businessConnectionId, string chatId, int messageId, InputChecklist checklist, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

@@ -34,7 +34,7 @@ namespace Telegram.BotAPI.InlineMode;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InlineQueryResultConverter))]
-public abstract class InlineQueryResult
+public abstract partial class InlineQueryResult
 {
     /// <summary>
     /// Type of the result

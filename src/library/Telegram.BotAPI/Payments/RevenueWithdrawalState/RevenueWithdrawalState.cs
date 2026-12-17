@@ -15,7 +15,7 @@ namespace Telegram.BotAPI.Payments;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(RevenueWithdrawalStateConverter))]
-public abstract class RevenueWithdrawalState
+public abstract partial class RevenueWithdrawalState
 {
     /// <summary>
     /// Type of the state

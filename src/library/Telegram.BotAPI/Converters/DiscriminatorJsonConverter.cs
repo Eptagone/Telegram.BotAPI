@@ -100,8 +100,10 @@ public abstract class DiscriminatorJsonConverter<T> : JsonConverter<T>
         string propertyName
     )
     {
-        // Get all classes that inherit from T
-        var classes = typeof(T).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(T)));
+        // Get all classes that inherit from T or, when T is an interface, that implement it.
+        var classes = typeof(T).Assembly
+            .GetTypes()
+            .Where(t => t.IsClass && !t.IsAbstract && t != typeof(T) && typeof(T).IsAssignableFrom(t));
         // Create a dictionary of the discriminator values and the corresponding type
         var mappings = new Dictionary<string, IEnumerable<Type>>();
         foreach (var c in classes)

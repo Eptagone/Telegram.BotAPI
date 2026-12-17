@@ -1,0 +1,30 @@
+// Copyright (c) 2026 Quetzal Rivera.
+// Licensed under the MIT License, See LICENCE in the project root for license information.
+//* This file is auto-generated. Don't edit it manually!
+
+using Telegram.BotAPI.Converters;
+
+namespace Telegram.BotAPI.AvailableTypes;
+
+/// <summary>
+/// This object represents the content of a poll option to be sent. It should be one of
+/// <list type="bullet">
+/// <item><description><see cref="InputMediaAnimation"/></description></item>
+/// <item><description><see cref="InputMediaLink"/></description></item>
+/// <item><description><see cref="InputMediaLivePhoto"/></description></item>
+/// <item><description><see cref="InputMediaLocation"/></description></item>
+/// <item><description><see cref="InputMediaPhoto"/></description></item>
+/// <item><description><see cref="InputMediaSticker"/></description></item>
+/// <item><description><see cref="InputMediaVenue"/></description></item>
+/// <item><description><see cref="InputMediaVideo"/></description></item>
+/// </list>
+/// </summary>
+[JsonConverter(typeof(InputPollOptionMediaConverter))]
+public interface IInputPollOptionMedia
+{
+    /// <summary>
+    /// Type of the media
+    /// </summary>
+    [JsonPropertyName(PropertyNames.Type)]
+    string Type { get; }
+}

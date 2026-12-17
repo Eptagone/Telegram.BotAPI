@@ -21,7 +21,7 @@ namespace Telegram.BotAPI.TelegramPassport;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(PassportElementErrorConverter))]
-public abstract class PassportElementError
+public abstract partial class PassportElementError
 {
     /// <summary>
     /// Error source

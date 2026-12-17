@@ -15,7 +15,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(WidgetQueryTypeConverter))]
-public abstract class WidgetQueryType
+public abstract partial class WidgetQueryType
 {
     /// <summary>
     /// Type of the query
