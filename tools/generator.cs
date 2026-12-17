@@ -454,15 +454,7 @@ static class Generator
     /// Returns the name of the JSON converter associated to a base model or interface.
     /// </summary>
     /// <param name="class">The base model or interface definition.</param>
-    static string ConverterName(ClassDefinition @class)
-    {
-        // Interfaces are named with an "I" prefix but their converters are named after the group.
-        var groupName =
-            @class.ClassType == ClassModelType.BaseInterface && @class.Name.StartsWith('I')
-                ? @class.Name.Substring(1)
-                : @class.Name;
-        return $"{groupName}Converter";
-    }
+    static string ConverterName(ClassDefinition @class) => $"{@class.Name}Converter";
 
     /// <summary>
     /// Writes the body of a JSON converter class.

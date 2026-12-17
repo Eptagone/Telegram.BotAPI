@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents an HTTP link to be sent.
 /// </summary>
-public class InputMediaLink : IInputPollOptionMedia
+public class InputMediaLink : InputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaLink"/> class.

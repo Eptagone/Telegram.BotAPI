@@ -7,9 +7,9 @@ using Telegram.BotAPI.AvailableTypes;
 namespace Telegram.BotAPI.Converters;
 
 /// <summary>
-/// Converts an <see cref="IInputPollMedia"/> to or from JSON.
+/// Converts an <see cref="InputPollMedia"/> to or from JSON.
 /// </summary>
-public sealed class InputPollMediaConverter : DiscriminatorJsonConverter<IInputPollMedia>
+public sealed class InputPollMediaConverter : DiscriminatorJsonConverter<InputPollMedia>
 {
     /// <inheritdoc />
     public override string PropertyName => PropertyNames.Type;

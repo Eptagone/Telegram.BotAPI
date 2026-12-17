@@ -161,7 +161,7 @@ public class SendPollArgs : AttachedFilesArgsBase
     /// Media added to the quiz explanation
     /// </summary>
     [JsonPropertyName(PropertyNames.ExplanationMedia)]
-    public IInputPollMedia? ExplanationMedia { get; set; }
+    public InputPollMedia? ExplanationMedia { get; set; }
 
     /// <summary>
     /// Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with <em>close_date</em>.
@@ -203,7 +203,7 @@ public class SendPollArgs : AttachedFilesArgsBase
     /// Media added to the poll description
     /// </summary>
     [JsonPropertyName(PropertyNames.Media)]
-    public IInputPollMedia? Media { get; set; }
+    public InputPollMedia? Media { get; set; }
 
     /// <summary>
     /// Sends the message <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.

@@ -248,7 +248,7 @@ public sealed class ConverterTests(ITestOutputHelper outputHelper)
     )]
     public void DeserializeInputPollMedia(string json, Type expectedType)
     {
-        var media = JsonSerializer.Deserialize<IInputPollMedia>(json);
+        var media = JsonSerializer.Deserialize<InputPollMedia>(json);
         Assert.IsType(expectedType, media);
         if (media is InputMediaPhoto photo)
         {
@@ -261,7 +261,7 @@ public sealed class ConverterTests(ITestOutputHelper outputHelper)
     [InlineData("""{"type":"link","url":"https://example.com"}""", typeof(InputMediaLink))]
     public void DeserializeInputPollOptionMedia(string json, Type expectedType)
     {
-        var media = JsonSerializer.Deserialize<IInputPollOptionMedia>(json);
+        var media = JsonSerializer.Deserialize<InputPollOptionMedia>(json);
         Assert.IsType(expectedType, media);
     }
 
@@ -269,13 +269,13 @@ public sealed class ConverterTests(ITestOutputHelper outputHelper)
     public void PollMediaMembersImplementBothPollUnions()
     {
         var venue = new InputMediaVenue(1.5f, 2.5f, "Title", "Address");
-        Assert.IsAssignableFrom<IInputPollMedia>(venue);
-        Assert.IsAssignableFrom<IInputPollOptionMedia>(venue);
+        Assert.IsAssignableFrom<InputPollMedia>(venue);
+        Assert.IsAssignableFrom<InputPollOptionMedia>(venue);
         // A photo can be used as regular media, poll media and poll option media.
         var photo = new InputMediaPhoto("attach://photo");
         Assert.IsAssignableFrom<InputMedia>(photo);
-        Assert.IsAssignableFrom<IInputPollMedia>(photo);
-        Assert.IsAssignableFrom<IInputPollOptionMedia>(photo);
+        Assert.IsAssignableFrom<InputPollMedia>(photo);
+        Assert.IsAssignableFrom<InputPollOptionMedia>(photo);
     }
 
     [Fact]

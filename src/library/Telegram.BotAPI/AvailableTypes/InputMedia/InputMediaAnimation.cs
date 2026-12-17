@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be sent.
 /// </summary>
-public class InputMediaAnimation : InputMedia, IInputPollMedia, IInputPollOptionMedia
+public class InputMediaAnimation : InputMedia, InputPollMedia, InputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaAnimation"/> class.

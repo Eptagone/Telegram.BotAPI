@@ -148,8 +148,8 @@ static class Mapper
             // Groups shared with other groups can't be abstract classes because C# doesn't support multiple class inheritance.
             // Those groups are generated as interfaces and their members implement them.
             var isInterfaceGroup = definitions.IsInterfaceGroup(telegramTypeGroup.Name);
-            var classDefinitionName = isInterfaceGroup ? $"I{className}" : className;
-            var fileName = isInterfaceGroup ? $"I{className}.cs" : $"{className}.cs";
+            var classDefinitionName = className;
+            var fileName = $"{className}.cs";
 
             // Generate the base class or interface
             var baseClass = new ClassDefinition(
@@ -272,7 +272,7 @@ static class Mapper
             // The remaining groups are interfaces implemented by this class.
             var interfaces = containingGroups
                 .Where(g => definitions.IsInterfaceGroup(g.Name))
-                .Select(g => $"I{g.Name}");
+                .Select(g => g.Name);
 
             var parsedDocs = ParseDocReferences(classDescription, definitions);
             usings.AddRange(ExtractUsingsFromParsedDoc(parsedDocs, definitions));
@@ -845,8 +845,7 @@ static class Mapper
         string? parentName = null
     )
     {
-        // Groups generated as interfaces are referenced through their interface name.
-        string result = AdjustTypeName(definitions.ResolveTypeName(name), propName, parentName);
+        string result = AdjustTypeName(name, propName, parentName);
         for (int i = 0; i < arrayLevels; i++)
         {
             result = $"IEnumerable<{result}>";
@@ -997,11 +996,6 @@ static class Mapper
             foreach (var m in matches.Cast<Match>())
             {
                 var typeName = m.Groups["type"].Value;
-                // References to interfaces generated for a group are prefixed with an "I".
-                if (typeName.StartsWith('I') && !definitions.Types.Any(t => t.Name == typeName))
-                {
-                    typeName = typeName.Substring(1);
-                }
                 var group = definitions.TypeGroups.FirstOrDefault(g => g.Name == typeName);
                 var type = definitions.Types.FirstOrDefault(t => t.Name == typeName);
                 if (group != null || type != null)
@@ -1056,18 +1050,11 @@ static class Mapper
                     else if (url.StartsWith("#"))
                     {
                         // Check if the reference is a type
-                        string? docTypeName = definitions
+                        var typeName = definitions
                             .Types.FirstOrDefault(t => t.Name == text)
                             ?.Name ?? definitions
                             .TypeGroups.FirstOrDefault(g => g.Name == text)
                             ?.Name;
-                        if (docTypeName is null && definitions.IsInterfaceGroup(text))
-                        {
-                            docTypeName = text;
-                        }
-                        var typeName = docTypeName is null
-                            ? null
-                            : definitions.ResolveDocTypeName(docTypeName);
                         if (typeName != null)
                         {
                             // Replace the anchor for a `see` tag
