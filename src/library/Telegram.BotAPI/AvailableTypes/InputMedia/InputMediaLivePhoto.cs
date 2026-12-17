@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents a live photo to be sent.
 /// </summary>
-public class InputMediaLivePhoto : InputMedia, IInputPollMedia, IInputPollOptionMedia
+public class InputMediaLivePhoto : InputMedia, InputPollMedia, InputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaLivePhoto"/> class.

@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents a sticker file to be sent.
 /// </summary>
-public class InputMediaSticker : IInputPollOptionMedia
+public class InputMediaSticker : InputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaSticker"/> class.

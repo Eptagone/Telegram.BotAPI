@@ -136,7 +136,7 @@ record BotApiDefinitions(
     /// A type can belong to more than one union group (e.g. <c>InputMediaPhoto</c> belongs to
     /// <c>InputMedia</c>, <c>InputPollMedia</c> and <c>InputPollOptionMedia</c>). Because C# doesn't
     /// support multiple class inheritance, only one group of each overlapping cluster is generated as an
-    /// abstract class and the remaining groups are generated as interfaces named with an <c>I</c> prefix.
+    /// abstract class and the remaining groups are generated as interfaces.
     /// </remarks>
     public IEnumerable<TelegramTypeGroup> InterfaceGroups =>
         this.interfaceGroups ??= this.ComputeInterfaceGroups();
@@ -184,31 +184,6 @@ record BotApiDefinitions(
     /// </summary>
     public bool IsInterfaceGroup(string name) =>
         this.InterfaceGroups.Any(g => g.Name == name);
-
-    /// <summary>
-    /// Resolves the name of a type or type group into the name used by the generated code.
-    /// </summary>
-    /// <remarks>
-    /// Groups generated as interfaces are referenced through their interface name (<c>I</c> prefix).
-    /// </remarks>
-    public string ResolveTypeName(string name) =>
-        this.IsInterfaceGroup(name) ? $"I{name}" : name;
-
-    /// <summary>
-    /// Resolves the name of a type or type group referenced by the documentation into the name used by the generated code.
-    /// </summary>
-    public string ResolveDocTypeName(string name)
-    {
-        if (this.IsInterfaceGroup(name))
-        {
-            return $"I{name}";
-        }
-        if (name.Length > 1 && name[0] == 'I' && this.IsInterfaceGroup(name.Substring(1)))
-        {
-            return name;
-        }
-        return name;
-    }
 }
 
 #endregion

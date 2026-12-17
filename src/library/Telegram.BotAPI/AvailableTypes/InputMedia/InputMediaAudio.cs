@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents an audio file to be treated as music to be sent.
 /// </summary>
-public class InputMediaAudio : InputMedia, IInputPollMedia
+public class InputMediaAudio : InputMedia, InputPollMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaAudio"/> class.

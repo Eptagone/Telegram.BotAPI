@@ -40,5 +40,5 @@ public class InputPollOption
     /// Optional. Media added to the poll option
     /// </summary>
     [JsonPropertyName(PropertyNames.Media)]
-    public IInputPollOptionMedia? Media { get; set; }
+    public InputPollOptionMedia? Media { get; set; }
 }

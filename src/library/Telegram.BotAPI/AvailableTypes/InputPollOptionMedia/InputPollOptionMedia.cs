@@ -20,7 +20,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InputPollOptionMediaConverter))]
-public interface IInputPollOptionMedia
+public interface InputPollOptionMedia
 {
     /// <summary>
     /// Type of the media

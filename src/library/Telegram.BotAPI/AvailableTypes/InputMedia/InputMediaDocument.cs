@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents a general file to be sent.
 /// </summary>
-public class InputMediaDocument : InputMedia, IInputPollMedia
+public class InputMediaDocument : InputMedia, InputPollMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaDocument"/> class.
