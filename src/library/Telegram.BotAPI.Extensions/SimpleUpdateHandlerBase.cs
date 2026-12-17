@@ -40,6 +40,10 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             {
                 this.OnEditedChannelPost(update.EditedChannelPost);
             }
+            else if (update.GuestMessage != null)
+            {
+                this.OnGuestMessage(update.GuestMessage);
+            }
             else if (update.BusinessConnection != null)
             {
                 this.OnBusinessConnection(update.BusinessConnection);
@@ -76,6 +80,14 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             {
                 this.OnCallbackQuery(update.CallbackQuery);
             }
+            else if (update.WidgetQuery != null)
+            {
+                this.OnWidgetQuery(update.WidgetQuery);
+            }
+            else if (update.SharedWidgetQuery != null)
+            {
+                this.OnSharedWidgetQuery(update.SharedWidgetQuery);
+            }
             else if (update.ShippingQuery != null)
             {
                 this.OnShippingQuery(update.ShippingQuery);
@@ -83,6 +95,10 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             else if (update.PreCheckoutQuery != null)
             {
                 this.OnPreCheckoutQuery(update.PreCheckoutQuery);
+            }
+            else if (update.PurchasedPaidMedia != null)
+            {
+                this.OnPurchasedPaidMedia(update.PurchasedPaidMedia);
             }
             else if (update.Poll != null)
             {
@@ -111,6 +127,18 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             else if (update.RemovedChatBoost != null)
             {
                 this.OnRemovedChatBoost(update.RemovedChatBoost);
+            }
+            else if (update.ManagedBot != null)
+            {
+                this.OnManagedBot(update.ManagedBot);
+            }
+            else if (update.Subscription != null)
+            {
+                this.OnSubscription(update.Subscription);
+            }
+            else if (update.StoppedMessageGeneration != null)
+            {
+                this.OnStoppedMessageGeneration(update.StoppedMessageGeneration);
             }
         }
         catch (Exception exp)
@@ -144,6 +172,11 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             else if (update.EditedChannelPost != null)
             {
                 await this.OnEditedChannelPostAsync(update.EditedChannelPost, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            else if (update.GuestMessage != null)
+            {
+                await this.OnGuestMessageAsync(update.GuestMessage, cancellationToken)
                     .ConfigureAwait(false);
             }
             else if (update.BusinessConnection != null)
@@ -200,6 +233,16 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
                 await this.OnCallbackQueryAsync(update.CallbackQuery, cancellationToken)
                     .ConfigureAwait(false);
             }
+            else if (update.WidgetQuery != null)
+            {
+                await this.OnWidgetQueryAsync(update.WidgetQuery, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            else if (update.SharedWidgetQuery != null)
+            {
+                await this.OnSharedWidgetQueryAsync(update.SharedWidgetQuery, cancellationToken)
+                    .ConfigureAwait(false);
+            }
             else if (update.ShippingQuery != null)
             {
                 await this.OnShippingQueryAsync(update.ShippingQuery, cancellationToken)
@@ -247,6 +290,24 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
             else if (update.RemovedChatBoost != null)
             {
                 await this.OnRemovedChatBoostAsync(update.RemovedChatBoost, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            else if (update.ManagedBot != null)
+            {
+                await this.OnManagedBotAsync(update.ManagedBot, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            else if (update.Subscription != null)
+            {
+                await this.OnSubscriptionAsync(update.Subscription, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            else if (update.StoppedMessageGeneration != null)
+            {
+                await this.OnStoppedMessageGenerationAsync(
+                        update.StoppedMessageGeneration,
+                        cancellationToken
+                    )
                     .ConfigureAwait(false);
             }
         }
@@ -724,6 +785,115 @@ public abstract class SimpleUpdateHandlerBase : IUpdateHandler, IAsyncUpdateHand
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     protected virtual Task OnRemovedChatBoostAsync(
         ChatBoostRemoved removedChatBoost,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a guest message update.
+    /// </summary>
+    /// <param name="guestMessage">The guest message.</param>
+    protected virtual void OnGuestMessage(Message guestMessage) =>
+        this.OnGuestMessageAsync(guestMessage).Wait();
+
+    /// <summary>
+    /// Handles a guest message update.
+    /// </summary>
+    /// <param name="guestMessage">The guest message.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnGuestMessageAsync(
+        Message guestMessage,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a widget query update.
+    /// </summary>
+    /// <param name="widgetQuery">The widget query.</param>
+    protected virtual void OnWidgetQuery(WidgetQuery widgetQuery) =>
+        this.OnWidgetQueryAsync(widgetQuery).Wait();
+
+    /// <summary>
+    /// Handles a widget query update.
+    /// </summary>
+    /// <param name="widgetQuery">The widget query.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnWidgetQueryAsync(
+        WidgetQuery widgetQuery,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a shared widget query update.
+    /// </summary>
+    /// <param name="sharedWidgetQuery">The shared widget query.</param>
+    protected virtual void OnSharedWidgetQuery(SharedWidgetQuery sharedWidgetQuery) =>
+        this.OnSharedWidgetQueryAsync(sharedWidgetQuery).Wait();
+
+    /// <summary>
+    /// Handles a shared widget query update.
+    /// </summary>
+    /// <param name="sharedWidgetQuery">The shared widget query.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnSharedWidgetQueryAsync(
+        SharedWidgetQuery sharedWidgetQuery,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a managed bot update.
+    /// </summary>
+    /// <param name="managedBot">The managed bot update.</param>
+    protected virtual void OnManagedBot(ManagedBotUpdated managedBot) =>
+        this.OnManagedBotAsync(managedBot).Wait();
+
+    /// <summary>
+    /// Handles a managed bot update.
+    /// </summary>
+    /// <param name="managedBot">The managed bot update.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnManagedBotAsync(
+        ManagedBotUpdated managedBot,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a bot subscription update.
+    /// </summary>
+    /// <param name="subscription">The bot subscription update.</param>
+    protected virtual void OnSubscription(BotSubscriptionUpdated subscription) =>
+        this.OnSubscriptionAsync(subscription).Wait();
+
+    /// <summary>
+    /// Handles a bot subscription update.
+    /// </summary>
+    /// <param name="subscription">The bot subscription update.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnSubscriptionAsync(
+        BotSubscriptionUpdated subscription,
+        CancellationToken cancellationToken = default
+    ) => Task.CompletedTask;
+
+    /// <summary>
+    /// Handles a message generation stopped update.
+    /// </summary>
+    /// <param name="stoppedMessageGeneration">The message generation stopped update.</param>
+    protected virtual void OnStoppedMessageGeneration(
+        MessageGenerationStopped stoppedMessageGeneration
+    ) => this.OnStoppedMessageGenerationAsync(stoppedMessageGeneration).Wait();
+
+    /// <summary>
+    /// Handles a message generation stopped update.
+    /// </summary>
+    /// <param name="stoppedMessageGeneration">The message generation stopped update.</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    protected virtual Task OnStoppedMessageGenerationAsync(
+        MessageGenerationStopped stoppedMessageGeneration,
         CancellationToken cancellationToken = default
     ) => Task.CompletedTask;
     #endregion

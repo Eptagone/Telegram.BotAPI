@@ -62,6 +62,12 @@ public static class HtmlTextFormatter
                     case "spoiler":
                         buffer.Append(Spoiler(subText));
                         break;
+                    case "blockquote":
+                        buffer.Append(Blockquote(subText));
+                        break;
+                    case "expandable_blockquote":
+                        buffer.Append(ExpandableBlockquote(subText));
+                        break;
                     case "code":
                         buffer.Append(Code(subText));
                         break;
@@ -155,6 +161,26 @@ public static class HtmlTextFormatter
         input ??= string.Empty;
         string text = EncodeHtmlCharacters(input);
         return $"<span class=\"tg-spoiler\">{text}</span>";
+    }
+
+    /// <summary>Convert the given text into a block quotation.</summary>
+    /// <param name="input">Input text.</param>
+    /// <returns>The block quotation</returns>
+    public static string Blockquote(string input)
+    {
+        input ??= string.Empty;
+        string text = EncodeHtmlCharacters(input);
+        return $"<blockquote>{text}</blockquote>";
+    }
+
+    /// <summary>Convert the given text into a block quotation collapsed by default.</summary>
+    /// <param name="input">Input text.</param>
+    /// <returns>The expandable block quotation</returns>
+    public static string ExpandableBlockquote(string input)
+    {
+        input ??= string.Empty;
+        string text = EncodeHtmlCharacters(input);
+        return $"<blockquote expandable>{text}</blockquote>";
     }
 
     /// <summary>Convert the text into a code block</summary>

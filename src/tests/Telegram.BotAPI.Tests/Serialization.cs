@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2024 Quetzal Rivera.
+﻿// Copyright (c) 2026 Quetzal Rivera.
 // Licensed under the MIT License, See LICENCE in the project root for license information.
 
 using System.Linq;
@@ -86,8 +86,7 @@ public sealed class Serialization(ITestOutputHelper outputHelper)
         Assert.Equal(
             "data",
             ((InlineKeyboardMarkup?)((InlineQueryResultArticle)deserializeResult!).ReplyMarkup)
-                ?.InlineKeyboard
-                .First()
+                ?.InlineKeyboard.First()
                 .First()
                 .CallbackData
         );
