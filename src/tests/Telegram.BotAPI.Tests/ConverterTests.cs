@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2024 Quetzal Rivera.
+﻿// Copyright (c) 2026 Quetzal Rivera.
 // Licensed under the MIT License, See LICENCE in the project root for license information.
 
 using System.Linq;
@@ -242,7 +242,10 @@ public sealed class ConverterTests(ITestOutputHelper outputHelper)
 
     [Theory]
     [InlineData("""{"type":"photo","media":"attach://photo"}""", typeof(InputMediaPhoto))]
-    [InlineData("""{"type":"venue","latitude":1.5,"longitude":2.5,"title":"T","address":"A"}""", typeof(InputMediaVenue))]
+    [InlineData(
+        """{"type":"venue","latitude":1.5,"longitude":2.5,"title":"T","address":"A"}""",
+        typeof(InputMediaVenue)
+    )]
     public void DeserializeInputPollMedia(string json, Type expectedType)
     {
         var media = JsonSerializer.Deserialize<IInputPollMedia>(json);

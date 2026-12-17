@@ -102,7 +102,7 @@ public sealed class InlineKeyboardBuilder(
         string text,
         string switchInlineQuery,
         AppendButtonOptions? options = null
-    ) => this.Append(new(text) { SwitchInlineQuery = switchInlineQuery });
+    ) => this.Append(new(text) { SwitchInlineQuery = switchInlineQuery }, options);
 
     /// <summary>
     /// Appends a new switch inline query current chat button to the keyboard.
@@ -164,6 +164,22 @@ public sealed class InlineKeyboardBuilder(
         string text,
         AppendButtonOptions? options = null
     ) => this.Append(new(text) { CallbackGame = new CallbackGame() }, options);
+
+    /// <summary>
+    /// Appends a new <see cref="DisabledButton" /> button to the keyboard.
+    /// </summary>
+    /// <remarks>
+    /// Pressing the button does nothing.
+    /// </remarks>
+    /// <param name="text">The text of the button.</param>
+    /// <param name="disabled">The description of the disabled button.</param>
+    /// <param name="options">Additional options for the button.</param>
+    /// <returns>The current instance of <see cref="InlineKeyboardBuilder"/>.</returns>
+    public InlineKeyboardBuilder AppendDisabled(
+        string text,
+        DisabledButton? disabled = null,
+        AppendButtonOptions? options = null
+    ) => this.Append(new(text) { Disabled = disabled ?? new DisabledButton() }, options);
 
     /// <summary>
     /// Appends a new pay button to the keyboard.

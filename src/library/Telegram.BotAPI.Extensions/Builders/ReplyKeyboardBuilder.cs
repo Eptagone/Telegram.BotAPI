@@ -157,6 +157,42 @@ public sealed class ReplyKeyboardBuilder(IEnumerable<IEnumerable<KeyboardButton>
         AppendButtonOptions? options = null
     ) => this.AppendWebApp(text, new WebAppInfo(url), options);
 
+    /// <summary>
+    /// Appends a new request managed bot button to the keyboard.
+    /// </summary>
+    /// <remarks>
+    /// Pressing the button will prompt the user to select a bot to be managed by the current bot.
+    /// </remarks>
+    /// <param name="text">The text of the button.</param>
+    /// <param name="requestManagedBot">The criteria used to request a suitable managed bot.</param>
+    /// <param name="options">Additional options for the button.</param>
+    /// <returns>The current instance of <see cref="ReplyKeyboardBuilder"/>.</returns>
+    public ReplyKeyboardBuilder AppendRequestManagedBot(
+        string text,
+        KeyboardButtonRequestManagedBot requestManagedBot,
+        AppendButtonOptions? options = null
+    ) => this.Append(new(text) { RequestManagedBot = requestManagedBot }, options);
+
+    /// <summary>
+    /// Appends a new request managed bot button to the keyboard.
+    /// </summary>
+    /// <remarks>
+    /// Pressing the button will prompt the user to select a bot to be managed by the current bot.
+    /// </remarks>
+    /// <param name="text">The text of the button.</param>
+    /// <param name="requestId">Signed 32-bit identifier of the request that will be received back in the <see cref="ManagedBotCreated"/> object. Must be unique within the message</param>
+    /// <param name="options">Additional options for the button.</param>
+    public ReplyKeyboardBuilder AppendRequestManagedBot(
+        string text,
+        int requestId,
+        AppendButtonOptions? options = null
+    ) =>
+        this.AppendRequestManagedBot(
+            text,
+            new KeyboardButtonRequestManagedBot { RequestId = requestId },
+            options
+        );
+
     private ReplyKeyboardBuilder Append(KeyboardButton button, AppendButtonOptions? options)
     {
         button.IconCustomEmojiId = options?.IconCustomEmojiId;
