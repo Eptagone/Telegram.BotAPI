@@ -59,7 +59,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageText(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
+    public static Message EditMessageText(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
         client.EditMessageTextAsync(chatId, messageId, businessConnectionId, text, parseMode, entities, linkPreviewOptions, richMessage, replyMarkup, files).GetAwaiter().GetResult();
 
     /// <summary>
@@ -80,7 +80,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageTextAsync(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageTextAsync(this ITelegramBotClient client, long chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -148,7 +148,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageText(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
+    public static Message EditMessageText(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
         client.EditMessageTextAsync(chatId, messageId, businessConnectionId, text, parseMode, entities, linkPreviewOptions, richMessage, replyMarkup, files).GetAwaiter().GetResult();
 
     /// <summary>
@@ -169,7 +169,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageTextAsync(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageTextAsync(this ITelegramBotClient client, string chatId, int messageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -236,7 +236,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditMessageText(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
+    public static bool EditMessageText(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null) =>
         client.EditMessageTextAsync(inlineMessageId, businessConnectionId, text, parseMode, entities, linkPreviewOptions, richMessage, replyMarkup, files).GetAwaiter().GetResult();
 
     /// <summary>
@@ -256,7 +256,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditMessageTextAsync(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, ReplyMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditMessageTextAsync(this ITelegramBotClient client, string inlineMessageId, string? businessConnectionId = null, string? text = null, string? parseMode = null, IEnumerable<MessageEntity>? entities = null, LinkPreviewOptions? linkPreviewOptions = null, InputRichMessage? richMessage = null, InlineKeyboardMarkup? replyMarkup = null, IDictionary<string, InputFile>? files = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

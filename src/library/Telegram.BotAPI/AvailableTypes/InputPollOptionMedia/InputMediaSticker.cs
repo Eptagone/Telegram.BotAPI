@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents a sticker file to be sent.
 /// </summary>
-public class InputMediaSticker : InputMedia
+public class InputMediaSticker : IInputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaSticker"/> class.
@@ -22,7 +22,7 @@ public class InputMediaSticker : InputMedia
     /// Type of the media, must be <em>sticker</em>
     /// </summary>
     [JsonPropertyName(PropertyNames.Type)]
-    public override string Type => "sticker";
+    public string Type => "sticker";
 
     /// <summary>
     /// File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a .WEBP sticker from the Internet, or pass “attach://&lt;file_attach_name&gt;” to upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data under &lt;file_attach_name&gt; name. <a href="https://core.telegram.org/bots/api#sending-files">More information on Sending Files »</a>

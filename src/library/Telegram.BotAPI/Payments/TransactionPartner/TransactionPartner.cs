@@ -19,7 +19,7 @@ namespace Telegram.BotAPI.Payments;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(TransactionPartnerConverter))]
-public abstract class TransactionPartner
+public abstract partial class TransactionPartner
 {
     /// <summary>
     /// Type of the transaction partner

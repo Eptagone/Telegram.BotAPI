@@ -119,8 +119,9 @@ static class Mapper
                 usings.AddRange(references);
 
                 typeNames = typeNames
+                    .GroupTypes(definitions.TypeGroups, definitions)
                     .Select(t =>
-                        BuildType(t, propGroup.First().ArrayLevels, propGroup.Key)
+                        BuildType(t, propGroup.First().ArrayLevels, definitions, propGroup.Key)
                             .Replace(ScriptConstants.INPUT_FILE_TYPE_NAME, "string")
                     )
                     .Distinct();
@@ -144,24 +145,53 @@ static class Mapper
             var parsedDocs = ParseDocReferences(classDescription, definitions);
             usings.AddRange(ExtractUsingsFromParsedDoc(parsedDocs, definitions));
 
-            // Generate the base class
+            // Groups shared with other groups can't be abstract classes because C# doesn't support multiple class inheritance.
+            // Those groups are generated as interfaces and their members implement them.
+            var isInterfaceGroup = definitions.IsInterfaceGroup(telegramTypeGroup.Name);
+            var classDefinitionName = isInterfaceGroup ? $"I{className}" : className;
+            var fileName = isInterfaceGroup ? $"I{className}.cs" : $"{className}.cs";
+
+            // Generate the base class or interface
             var baseClass = new ClassDefinition(
-                className,
+                classDefinitionName,
                 parsedDocs,
                 @namespace,
                 Path.Combine(
                     telegramTypeGroup.SectionName.Pascalize(),
                     className,
-                    $"{className}.cs"
+                    fileName
                 ),
                 properties,
                 new List<ClassMethodDefinition>(),
-                ClassModelType.BaseModel,
+                isInterfaceGroup ? ClassModelType.BaseInterface : ClassModelType.BaseModel,
                 usings.Distinct()
             );
 
-            baseClasses.Add(baseClass);
+            if (!isInterfaceGroup)
+            {
+                baseClasses.Add(baseClass);
+            }
             yield return baseClass;
+
+            // Generate the JSON converter for this group if its members can be told apart by a discriminator property.
+            var discriminator = GetDiscriminatorPropertyName(commonPropertyGroups);
+            if (discriminator is not null)
+            {
+                yield return new ClassDefinition(
+                    $"{className}Converter",
+                    [$"Converts an <see cref=\"{classDefinitionName}\"/> to or from JSON."],
+                    $"{ScriptConstants.PROJECT_NAME}.Converters",
+                    Path.Combine("Converters", $"{className}Converter.cs"),
+                    [new ClassPropertyDefinition(discriminator.Pascalize(), [], ["string"], true)],
+                    new List<ClassMethodDefinition>(),
+                    ClassModelType.Converter,
+                    // The RichText converter also handles plain strings and arrays of RichText.
+                    telegramTypeGroup.Name == "RichText"
+                        ? new[] { @namespace, "System.Text.Json" }
+                        : [@namespace],
+                    baseClass
+                );
+            }
         }
 
         // Generate the classes for each type
@@ -182,18 +212,25 @@ static class Mapper
             {
                 var name = prop.Name.Pascalize();
                 var description = prop.Description;
-                var typeNames = prop.Types.Select(tn =>
-                    BuildType(tn, prop.ArrayLevels, prop.Name, telegramType.Name)
-                        .Replace(ScriptConstants.INPUT_FILE_TYPE_NAME, "string")
-                );
+                var typeNames = prop.Types
+                    .GroupTypes(definitions.TypeGroups, definitions)
+                    .Select(tn =>
+                        BuildType(tn, prop.ArrayLevels, definitions, prop.Name, telegramType.Name)
+                            .Replace(ScriptConstants.INPUT_FILE_TYPE_NAME, "string")
+                    );
 
-                // Add usings for each type.
-                var references = definitions
+                // Add usings for each type and type group referenced by the property.
+                var sectionNames = definitions
                     .Types.Where(t => prop.Types.Contains(t.Name))
                     .Select(t => t.SectionName)
-                    .Select(s =>
-                        string.Format("{0}.{1}", ScriptConstants.PROJECT_NAME, s.Pascalize())
+                    .Concat(
+                        definitions
+                            .TypeGroups.Where(g => prop.Types.Contains(g.Name))
+                            .Select(g => g.SectionName)
                     );
+                var references = sectionNames.Select(s =>
+                    string.Format("{0}.{1}", ScriptConstants.PROJECT_NAME, s.Pascalize())
+                );
                 usings.AddRange(references);
 
                 string? value = null;
@@ -220,12 +257,22 @@ static class Mapper
                 properties.Add(property);
             }
 
-            // Get the base class if any
-            var baseTypeName = definitions.TypeGroups.FirstOrDefault(g =>
-                g.Types.Contains(telegramType.Name)
+            // Get the groups this type belongs to.
+            var containingGroups = definitions
+                .TypeGroups.Where(g => g.Types.Contains(telegramType.Name))
+                .ToList();
+            // The abstract class of the group stays as the base class, if any.
+            var baseClassGroup = containingGroups.FirstOrDefault(g =>
+                !definitions.IsInterfaceGroup(g.Name)
             );
             var baseClass =
-                baseTypeName != null ? baseClasses.First(c => c.Name == baseTypeName.Name) : null;
+                baseClassGroup != null
+                    ? baseClasses.First(c => c.Name == baseClassGroup.Name)
+                    : null;
+            // The remaining groups are interfaces implemented by this class.
+            var interfaces = containingGroups
+                .Where(g => definitions.IsInterfaceGroup(g.Name))
+                .Select(g => $"I{g.Name}");
 
             var parsedDocs = ParseDocReferences(classDescription, definitions);
             usings.AddRange(ExtractUsingsFromParsedDoc(parsedDocs, definitions));
@@ -246,11 +293,15 @@ static class Mapper
             }
             else
             {
+                // If this type belongs to a group, place it inside the folder of its abstract class group or,
+                // if it only belongs to interface groups, inside the folder of the first group it belongs to.
+                var groupFolder =
+                    baseClassGroup?.Name ?? containingGroups.FirstOrDefault()?.Name;
                 path = Path.Combine(
                     telegramType.SectionName.Pascalize(),
-                    baseClass is null
+                    groupFolder is null
                         ? $"{className}.cs"
-                        : Path.Combine(baseClass.Name, $"{className}.cs")
+                        : Path.Combine(groupFolder, $"{className}.cs")
                 );
             }
 
@@ -266,7 +317,8 @@ static class Mapper
                     ? ClassModelType.ModelWithConstructor
                     : ClassModelType.Model,
                 usings.Distinct(),
-                baseClass
+                baseClass,
+                interfaces
             );
 
             classes.Add(classDefinition);
@@ -315,7 +367,6 @@ static class Mapper
             }
             var paramTypeNames = telegramMethod
                 .Parameters.SelectMany(p => p.Types)
-                .GroupTypes(definitions.TypeGroups)
                 .Distinct();
             // Add usings for each type.
             var paramReferences = definitions
@@ -352,7 +403,10 @@ static class Mapper
                 {
                     var name = param.Name.Pascalize();
                     var description = param.Description;
-                    var typeNames = param.Types.Select(tn => AdjustTypeName(tn, param.Name));
+                    // If the parameter accepts the members of a single group, use the group type instead of listing every member.
+                    var typeNames = param
+                        .Types.GroupTypes(definitions.TypeGroups, definitions)
+                        .Select(tn => AdjustTypeName(tn, param.Name));
 
                     // If there are any property of type InputFile, make sure `hasAttachments` is true.
                     if (typeNames.Any(t => HasAttachments(t, definitions)))
@@ -368,7 +422,7 @@ static class Mapper
                     var property = new ClassPropertyDefinition(
                         name,
                         parsedPropdescription,
-                        typeNames.Select(t => BuildType(t, param.ArrayLevels, param.Name)),
+                        typeNames.Select(t => BuildType(t, param.ArrayLevels, definitions, param.Name)),
                         param.IsRequired
                     );
                     properties.Add(property);
@@ -393,7 +447,11 @@ static class Mapper
                 if (returnType is null)
                 {
                     var firstResultType = telegramMethod.ReturnTypes.First();
-                    returnType = BuildType(firstResultType.Type, firstResultType.ArrayLevels);
+                    returnType = BuildType(
+                        firstResultType.Type,
+                        firstResultType.ArrayLevels,
+                        definitions
+                    );
                 }
 
                 var argumentsParameter = new ClassMethodParameterDefinition(
@@ -432,11 +490,11 @@ static class Mapper
 
                 // Create all the possible combinations of required parameters
                 var requiredParametersCombinations = requiredTelegramParameters.Select(p =>
-                    p.Types.GroupTypes(definitions.TypeGroups)
+                    p.Types.GroupTypes(definitions.TypeGroups, definitions)
                         .Select(t => new ClassMethodParameterDefinition(
                             p.Name.Camelize(),
                             ParseDocReferences(p.Description, definitions),
-                            BuildType(t, p.ArrayLevels, p.Name),
+                            BuildType(t, p.ArrayLevels, definitions, p.Name),
                             true
                         ))
                 );
@@ -451,11 +509,11 @@ static class Mapper
                 }
                 // Create all the possible combinations of optional parameters
                 var optionalParametersCombinations = optionalTelegramParameters.Select(p =>
-                    p.Types.GroupTypes(definitions.TypeGroups)
+                    p.Types.GroupTypes(definitions.TypeGroups, definitions)
                         .Select(t => new ClassMethodParameterDefinition(
                             p.Name.Camelize(),
                             ParseDocReferences(p.Description, definitions),
-                            BuildType(t, p.ArrayLevels, p.Name),
+                            BuildType(t, p.ArrayLevels, definitions, p.Name),
                             false
                         ))
                 );
@@ -479,11 +537,11 @@ static class Mapper
                     requiredParameter = requiredTelegramParameters
                         .Reverse()
                         .FirstOrDefault(p =>
-                            p.Types.GroupTypes(definitions.TypeGroups).Count()
+                            p.Types.GroupTypes(definitions.TypeGroups, definitions).Count()
                                 % optionalParametersCombinations.Count()
                                 == 0
                             || optionalParametersCombinations.Count()
-                                % p.Types.GroupTypes(definitions.TypeGroups).Count()
+                                % p.Types.GroupTypes(definitions.TypeGroups, definitions).Count()
                                 == 0
                         );
                 }
@@ -495,7 +553,7 @@ static class Mapper
                 {
                     var buffer = new List<IEnumerable<ClassMethodParameterDefinition>>();
                     var discriminatingTypeNames = requiredParameter
-                        .Types.GroupTypes(definitions.TypeGroups)
+                        .Types.GroupTypes(definitions.TypeGroups, definitions)
                         .Select(
                             (t, i) =>
                                 (
@@ -503,6 +561,7 @@ static class Mapper
                                     Type: BuildType(
                                         t,
                                         requiredParameter.ArrayLevels,
+                                        definitions,
                                         requiredParameter.Name
                                     )
                                 )
@@ -538,7 +597,7 @@ static class Mapper
                     }
                 }
 
-                var returnType = BuildType(returnTypeDef.Type, returnTypeDef.ArrayLevels);
+                var returnType = BuildType(returnTypeDef.Type, returnTypeDef.ArrayLevels, definitions);
 
                 if (parametersCombinations.Any())
                 {
@@ -751,30 +810,43 @@ static class Mapper
     }
 
     /// <summary>
-    /// If all the type names are in the same group, returns the name of the group. Otherwise, returns the type names.
+    /// If all the type names belong to the same group, returns the name of the group. Otherwise, returns the type names.
     /// </summary>
     /// <param name="typeNames">The type names to simplify.</param>
     /// <param name="groups">The type groups.</param>
+    /// <param name="definitions">The definitions of the Telegram Bot API.</param>
     /// <returns>The simplified type names.</returns>
     static IEnumerable<string> GroupTypes(
         this IEnumerable<string> typeNames,
-        IEnumerable<TelegramTypeGroup> groups
+        IEnumerable<TelegramTypeGroup> groups,
+        BotApiDefinitions? definitions = null
     )
     {
-        var groupName = typeNames.Any()
-            ? groups.FirstOrDefault(g => typeNames.All(t => g.Types.Contains(t)))?.Name
-            : null;
-        return groupName is null ? typeNames : new[] { groupName };
+        if (!typeNames.Any() || typeNames.Distinct().Count() < 2)
+        {
+            // A single type doesn't need to be simplified.
+            return typeNames;
+        }
+        // Prefer the groups generated as abstract classes over the ones generated as interfaces.
+        var candidates = groups.Where(g => typeNames.All(t => g.Types.Contains(t)));
+        var group = (
+            definitions is null
+                ? candidates
+                : candidates.OrderBy(g => definitions.IsInterfaceGroup(g.Name))
+        ).FirstOrDefault();
+        return group is null ? typeNames : new[] { group.Name };
     }
 
     static string BuildType(
         string name,
         ushort arrayLevels,
+        BotApiDefinitions definitions,
         string? propName = null,
         string? parentName = null
     )
     {
-        string result = AdjustTypeName(name, propName, parentName);
+        // Groups generated as interfaces are referenced through their interface name.
+        string result = AdjustTypeName(definitions.ResolveTypeName(name), propName, parentName);
         for (int i = 0; i < arrayLevels; i++)
         {
             result = $"IEnumerable<{result}>";
@@ -854,6 +926,7 @@ static class Mapper
     /// <returns>True if the model is used as an argument for a method. False otherwise.</returns>
     static bool IsModelLikeArgs(string modelName, BotApiDefinitions definitions)
     {
+        // Any type belonging to a union group is used as an argument of a method or as an item of a list of arguments.
         var baseClassNames = new[]
         {
             "InputMedia",
@@ -863,7 +936,9 @@ static class Mapper
             "ReactionType",
             "InputStoryContent",
             "InputProfilePhoto",
-        };
+        }
+            // Members of the unions generated as interfaces also need constructors.
+            .Concat(definitions.InterfaceGroups.Select(g => g.Name));
         var baseClasses = definitions.TypeGroups.Where(g => baseClassNames.Contains(g.Name));
         var @classes = new[]
         {
@@ -880,7 +955,27 @@ static class Mapper
             "CopyTextButton",
         };
 
-        return @classes.Contains(modelName) || baseClasses.Any(g => g.Types.Contains(modelName));
+        return @classes.Contains(modelName) || baseClassNames.Any(g => definitions.TypeGroups.Any(t => t.Name == g && t.Types.Contains(modelName)));
+    }
+
+    /// <summary>
+    /// Gets the name of the property that tells the members of a group apart, if any.
+    /// </summary>
+    /// <param name="commonPropertyGroups">The properties shared by all the members of a group.</param>
+    /// <returns>The name of the discriminator property. Otherwise, <see langword="null"/>.</returns>
+    static string? GetDiscriminatorPropertyName(
+        IEnumerable<IGrouping<string, TelegramTypeProperty>> commonPropertyGroups
+    )
+    {
+        // The members of a group are told apart by the "type", "status" or "source" property.
+        foreach (var candidate in new[] { "type", "status", "source" })
+        {
+            if (commonPropertyGroups.Any(g => g.Key == candidate))
+            {
+                return candidate;
+            }
+        }
+        return null;
     }
 
     /// <summary>
@@ -902,6 +997,11 @@ static class Mapper
             foreach (var m in matches.Cast<Match>())
             {
                 var typeName = m.Groups["type"].Value;
+                // References to interfaces generated for a group are prefixed with an "I".
+                if (typeName.StartsWith('I') && !definitions.Types.Any(t => t.Name == typeName))
+                {
+                    typeName = typeName.Substring(1);
+                }
                 var group = definitions.TypeGroups.FirstOrDefault(g => g.Name == typeName);
                 var type = definitions.Types.FirstOrDefault(t => t.Name == typeName);
                 if (group != null || type != null)
@@ -956,9 +1056,18 @@ static class Mapper
                     else if (url.StartsWith("#"))
                     {
                         // Check if the reference is a type
-                        var typeName =
-                            definitions.Types.FirstOrDefault(t => t.Name == text)?.Name
-                            ?? definitions.TypeGroups.FirstOrDefault(g => g.Name == text)?.Name;
+                        string? docTypeName = definitions
+                            .Types.FirstOrDefault(t => t.Name == text)
+                            ?.Name ?? definitions
+                            .TypeGroups.FirstOrDefault(g => g.Name == text)
+                            ?.Name;
+                        if (docTypeName is null && definitions.IsInterfaceGroup(text))
+                        {
+                            docTypeName = text;
+                        }
+                        var typeName = docTypeName is null
+                            ? null
+                            : definitions.ResolveDocTypeName(docTypeName);
                         if (typeName != null)
                         {
                             // Replace the anchor for a `see` tag

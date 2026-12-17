@@ -7,7 +7,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <summary>
 /// Represents a venue to be sent.
 /// </summary>
-public class InputMediaVenue : InputMedia
+public class InputMediaVenue : IInputPollMedia, IInputPollOptionMedia
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="InputMediaVenue"/> class.
@@ -28,7 +28,7 @@ public class InputMediaVenue : InputMedia
     /// Type of the media, must be <em>venue</em>
     /// </summary>
     [JsonPropertyName(PropertyNames.Type)]
-    public override string Type => "venue";
+    public string Type => "venue";
 
     /// <summary>
     /// Latitude of the location

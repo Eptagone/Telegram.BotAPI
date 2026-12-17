@@ -19,7 +19,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(BotCommandScopeConverter))]
-public abstract class BotCommandScope
+public abstract partial class BotCommandScope
 {
     /// <summary>
     /// Scope type

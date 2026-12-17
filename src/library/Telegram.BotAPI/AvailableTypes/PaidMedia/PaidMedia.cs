@@ -16,7 +16,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(PaidMediaConverter))]
-public abstract class PaidMedia
+public abstract partial class PaidMedia
 {
     /// <summary>
     /// Type of the paid media

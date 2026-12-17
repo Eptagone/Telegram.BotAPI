@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InputStoryContentConverter))]
-public abstract class InputStoryContent
+public abstract partial class InputStoryContent
 {
     /// <summary>
     /// Type of the content

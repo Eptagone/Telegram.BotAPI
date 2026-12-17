@@ -53,7 +53,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageMedia(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageMedia(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageMediaAsync(chatId, receiverUserId, ephemeralMessageId, media, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -69,7 +69,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageMediaAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageMediaAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -103,7 +103,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageMedia(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageMedia(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageMediaAsync(chatId, receiverUserId, ephemeralMessageId, media, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -119,7 +119,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageMediaAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageMediaAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, InputMedia media, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

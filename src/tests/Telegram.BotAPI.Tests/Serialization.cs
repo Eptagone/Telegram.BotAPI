@@ -85,7 +85,11 @@ public sealed class Serialization(ITestOutputHelper outputHelper)
         Assert.IsType<InlineQueryResultArticle>(deserializeResult);
         Assert.Equal(
             "data",
-            deserializeResult.ReplyMarkup?.InlineKeyboard.First().First().CallbackData
+            ((InlineKeyboardMarkup?)((InlineQueryResultArticle)deserializeResult!).ReplyMarkup)
+                ?.InlineKeyboard
+                .First()
+                .First()
+                .CallbackData
         );
         Assert.IsType<InputTextMessageContent>(
             ((InlineQueryResultArticle)deserializeResult).InputMessageContent

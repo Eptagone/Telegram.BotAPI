@@ -3,14 +3,13 @@
 //* This file is auto-generated. Don't edit it manually!
 
 using Telegram.BotAPI.AvailableTypes;
-using InputPollMedia = Telegram.BotAPI.AvailableTypes.InputMedia;
 
 namespace Telegram.BotAPI.AvailableMethods;
 
 /// <summary>
 /// Represents the arguments of the "SendPoll" method.
 /// </summary>
-public class SendPollArgs
+public class SendPollArgs : AttachedFilesArgsBase
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SendPollArgs"/> class.
@@ -162,7 +161,7 @@ public class SendPollArgs
     /// Media added to the quiz explanation
     /// </summary>
     [JsonPropertyName(PropertyNames.ExplanationMedia)]
-    public InputPollMedia? ExplanationMedia { get; set; }
+    public IInputPollMedia? ExplanationMedia { get; set; }
 
     /// <summary>
     /// Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with <em>close_date</em>.
@@ -204,7 +203,7 @@ public class SendPollArgs
     /// Media added to the poll description
     /// </summary>
     [JsonPropertyName(PropertyNames.Media)]
-    public InputPollMedia? Media { get; set; }
+    public IInputPollMedia? Media { get; set; }
 
     /// <summary>
     /// Sends the message <a href="https://telegram.org/blog/channels-2-0#silent-messages">silently</a>. Users will receive a notification with no sound.
@@ -240,5 +239,5 @@ public class SendPollArgs
     /// Additional interface options. A JSON-serialized object for an <a href="https://core.telegram.org/bots/features#inline-keyboards">inline keyboard</a>, <a href="https://core.telegram.org/bots/features#keyboards">custom reply keyboard</a>, instructions to remove a reply keyboard or to force a reply from the user.
     /// </summary>
     [JsonPropertyName(PropertyNames.ReplyMarkup)]
-    public object? ReplyMarkup { get; set; }
+    public ReplyMarkup? ReplyMarkup { get; set; }
 }

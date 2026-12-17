@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InputProfilePhotoConverter))]
-public abstract class InputProfilePhoto
+public abstract partial class InputProfilePhoto
 {
     /// <summary>
     /// Type of the profile photo

@@ -14,7 +14,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(MaybeInaccessibleMessageConverter))]
-public abstract class MaybeInaccessibleMessage
+public abstract partial class MaybeInaccessibleMessage
 {
     /// <summary>
     /// No description available

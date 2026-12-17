@@ -58,7 +58,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageLiveLocation(this ITelegramBotClient client, long chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null) =>
+    public static Message EditMessageLiveLocation(this ITelegramBotClient client, long chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditMessageLiveLocationAsync(chatId, messageId, latitude, longitude, businessConnectionId, livePeriod, horizontalAccuracy, heading, proximityAlertRadius, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -79,7 +79,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageLiveLocationAsync(this ITelegramBotClient client, long chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageLiveLocationAsync(this ITelegramBotClient client, long chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -138,7 +138,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Message EditMessageLiveLocation(this ITelegramBotClient client, string chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null) =>
+    public static Message EditMessageLiveLocation(this ITelegramBotClient client, string chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditMessageLiveLocationAsync(chatId, messageId, latitude, longitude, businessConnectionId, livePeriod, horizontalAccuracy, heading, proximityAlertRadius, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -159,7 +159,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<Message> EditMessageLiveLocationAsync(this ITelegramBotClient client, string chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<Message> EditMessageLiveLocationAsync(this ITelegramBotClient client, string chatId, int messageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -217,7 +217,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditMessageLiveLocation(this ITelegramBotClient client, string inlineMessageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditMessageLiveLocation(this ITelegramBotClient client, string inlineMessageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditMessageLiveLocationAsync(inlineMessageId, latitude, longitude, businessConnectionId, livePeriod, horizontalAccuracy, heading, proximityAlertRadius, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -237,7 +237,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditMessageLiveLocationAsync(this ITelegramBotClient client, string inlineMessageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditMessageLiveLocationAsync(this ITelegramBotClient client, string inlineMessageId, float latitude, float longitude, string? businessConnectionId = null, int? livePeriod = null, float? horizontalAccuracy = null, int? heading = null, int? proximityAlertRadius = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

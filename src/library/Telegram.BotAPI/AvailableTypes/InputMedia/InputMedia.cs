@@ -15,18 +15,38 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// <item><description><see cref="InputMediaLivePhoto"/></description></item>
 /// <item><description><see cref="InputMediaPhoto"/></description></item>
 /// <item><description><see cref="InputMediaVideo"/></description></item>
-/// <item><description><see cref="InputMediaLocation"/></description></item>
-/// <item><description><see cref="InputMediaVenue"/></description></item>
-/// <item><description><see cref="InputMediaLink"/></description></item>
-/// <item><description><see cref="InputMediaSticker"/></description></item>
 /// </list>
 /// </summary>
 [JsonConverter(typeof(InputMediaConverter))]
-public abstract class InputMedia
+public abstract partial class InputMedia
 {
     /// <summary>
     /// Type of the media
     /// </summary>
     [JsonPropertyName(PropertyNames.Type)]
     public abstract string Type { get; }
+
+    /// <summary>
+    ///  or pass “attach://&lt;file_attach_name&gt;” to upload a new one using multipart/form-data under &lt;file_attach_name&gt; name. <a href="https://core.telegram.org/bots/api#sending-files">More information on Sending Files »</a>
+    /// </summary>
+    [JsonPropertyName(PropertyNames.Media)]
+    public abstract string Media { get; set; }
+
+    /// <summary>
+    ///  0-1024 characters after entities parsing
+    /// </summary>
+    [JsonPropertyName(PropertyNames.Caption)]
+    public abstract string? Caption { get; set; }
+
+    /// <summary>
+    /// No description available
+    /// </summary>
+    [JsonPropertyName(PropertyNames.ParseMode)]
+    public abstract string? ParseMode { get; set; }
+
+    /// <summary>
+    /// Optional. List of special entities that appear in the caption, which can be specified instead of <em>parse_mode</em>
+    /// </summary>
+    [JsonPropertyName(PropertyNames.CaptionEntities)]
+    public IEnumerable<MessageEntity>? CaptionEntities { get; set; }
 }

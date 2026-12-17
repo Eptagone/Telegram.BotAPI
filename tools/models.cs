@@ -126,7 +126,90 @@ record BotApiDefinitions(
     /// Lists all the model names in the Bot API.
     /// </summary>
     public IEnumerable<string> MethodNames => this.Methods.Select(m => m.Name);
-};
+
+    private IEnumerable<TelegramTypeGroup>? interfaceGroups;
+
+    /// <summary>
+    /// Lists the type groups that must be generated as interfaces instead of abstract classes.
+    /// </summary>
+    /// <remarks>
+    /// A type can belong to more than one union group (e.g. <c>InputMediaPhoto</c> belongs to
+    /// <c>InputMedia</c>, <c>InputPollMedia</c> and <c>InputPollOptionMedia</c>). Because C# doesn't
+    /// support multiple class inheritance, only one group of each overlapping cluster is generated as an
+    /// abstract class and the remaining groups are generated as interfaces named with an <c>I</c> prefix.
+    /// </remarks>
+    public IEnumerable<TelegramTypeGroup> InterfaceGroups =>
+        this.interfaceGroups ??= this.ComputeInterfaceGroups();
+
+    IEnumerable<TelegramTypeGroup> ComputeInterfaceGroups()
+    {
+        var groups = this.TypeGroups.ToList();
+        var overlapping = groups
+            .Where(g => groups.Any(o => !ReferenceEquals(o, g) && o.Types.Intersect(g.Types).Any()))
+            .ToList();
+        var interfaceGroups = new List<TelegramTypeGroup>();
+        var visited = new HashSet<string>();
+        foreach (var group in overlapping)
+        {
+            if (!visited.Add(group.Name))
+            {
+                continue;
+            }
+            // Build the cluster of groups connected to `group`
+            var cluster = new List<TelegramTypeGroup> { group };
+            var queue = new Queue<TelegramTypeGroup>([group]);
+            while (queue.Count > 0)
+            {
+                var current = queue.Dequeue();
+                foreach (var neighbor in overlapping.Where(o =>
+                    !cluster.Contains(o) && o.Types.Intersect(current.Types).Any()
+                ))
+                {
+                    cluster.Add(neighbor);
+                    queue.Enqueue(neighbor);
+                }
+            }
+            foreach (var member in cluster)
+            {
+                visited.Add(member.Name);
+            }
+            // The smallest group of the cluster stays as the abstract class; the others become interfaces.
+            interfaceGroups.AddRange(cluster.OrderBy(g => g.Types.Count()).Skip(1));
+        }
+        return interfaceGroups;
+    }
+
+    /// <summary>
+    /// Checks whether the type group with the given name is generated as an interface.
+    /// </summary>
+    public bool IsInterfaceGroup(string name) =>
+        this.InterfaceGroups.Any(g => g.Name == name);
+
+    /// <summary>
+    /// Resolves the name of a type or type group into the name used by the generated code.
+    /// </summary>
+    /// <remarks>
+    /// Groups generated as interfaces are referenced through their interface name (<c>I</c> prefix).
+    /// </remarks>
+    public string ResolveTypeName(string name) =>
+        this.IsInterfaceGroup(name) ? $"I{name}" : name;
+
+    /// <summary>
+    /// Resolves the name of a type or type group referenced by the documentation into the name used by the generated code.
+    /// </summary>
+    public string ResolveDocTypeName(string name)
+    {
+        if (this.IsInterfaceGroup(name))
+        {
+            return $"I{name}";
+        }
+        if (name.Length > 1 && name[0] == 'I' && this.IsInterfaceGroup(name.Substring(1)))
+        {
+            return name;
+        }
+        return name;
+    }
+}
 
 #endregion
 
@@ -139,10 +222,12 @@ record BotApiDefinitions(
 /// <item><term>ModelWithConstructor</term> <description>A model representing a type in the Bot API with a constructor.</description></item>
 /// <item><term>BaseModel</term> <description>A base model, usually for a group of related types.</description></item>
 /// <item><term>BaseModelWithConstructor</term> <description>A base model, usually for a group of related types, with a constructor.</description></item>
+/// <item><term>BaseInterface</term> <description>An interface representing a group of related types that overlap with another group.</description></item>
 /// <item><term>MethodArguments</term> <description>A class containing the arguments for a method.</description></item>
 /// <item><term>MethodArgumentsWithAttachments</term> <description>A class containing the arguments for a method with attachments.</description></item>
 /// <item><term>ExtensionMethods</term> <description>A class containing the extension methods for a method.</description></item>
 /// <item><term>Constants</term> <description>A class containing constants.</description></item>
+/// <item><term>Converter</term> <description>A JSON converter for a base model or interface.</description></item>
 /// </list>
 /// </summary>
 public enum ClassModelType
@@ -151,10 +236,12 @@ public enum ClassModelType
     ModelWithConstructor,
     BaseModel,
     BaseModelWithConstructor,
+    BaseInterface,
     MethodArguments,
     MethodArgumentsWithAttachments,
     ExtensionMethods,
     Constants,
+    Converter,
 }
 
 /// <summary>
@@ -168,6 +255,7 @@ public enum ClassModelType
 /// <param name="ClassType">The type of class that will be generated.</param>
 /// <param name="Usings">The usings that this class will have.</param>
 /// <param name="BaseClass">The base class of this class.</param>
+/// <param name="Interfaces">The interfaces implemented by this class.</param>
 record ClassDefinition(
     string Name,
     IEnumerable<string> Description,
@@ -177,7 +265,8 @@ record ClassDefinition(
     IEnumerable<ClassMethodDefinition> Methods,
     ClassModelType ClassType,
     IEnumerable<string> Usings,
-    ClassDefinition? BaseClass = null
+    ClassDefinition? BaseClass = null,
+    IEnumerable<string>? Interfaces = null
 );
 
 /// <summary>

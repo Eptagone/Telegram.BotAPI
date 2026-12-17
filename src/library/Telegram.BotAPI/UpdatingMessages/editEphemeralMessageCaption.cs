@@ -56,7 +56,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageCaption(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageCaption(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageCaptionAsync(chatId, receiverUserId, ephemeralMessageId, caption, parseMode, captionEntities, showCaptionAboveMedia, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -75,7 +75,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageCaptionAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageCaptionAsync(this ITelegramBotClient client, long chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {
@@ -127,7 +127,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static bool EditEphemeralMessageCaption(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, ReplyMarkup? replyMarkup = null) =>
+    public static bool EditEphemeralMessageCaption(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, InlineKeyboardMarkup? replyMarkup = null) =>
         client.EditEphemeralMessageCaptionAsync(chatId, receiverUserId, ephemeralMessageId, caption, parseMode, captionEntities, showCaptionAboveMedia, replyMarkup).GetAwaiter().GetResult();
 
     /// <summary>
@@ -146,7 +146,7 @@ public static partial class UpdatingMessagesExtensions
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="client"/> is <c>null</c>.</exception>
     /// <exception cref="BotRequestException">Thrown if the request to the Telegram Bot API fails.</exception>
     /// <returns></returns>
-    public static Task<bool> EditEphemeralMessageCaptionAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, ReplyMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
+    public static Task<bool> EditEphemeralMessageCaptionAsync(this ITelegramBotClient client, string chatId, long receiverUserId, int ephemeralMessageId, string? caption = null, string? parseMode = null, IEnumerable<MessageEntity>? captionEntities = null, bool? showCaptionAboveMedia = null, InlineKeyboardMarkup? replyMarkup = null, CancellationToken cancellationToken = default)
     {
         if (client is null)
         {

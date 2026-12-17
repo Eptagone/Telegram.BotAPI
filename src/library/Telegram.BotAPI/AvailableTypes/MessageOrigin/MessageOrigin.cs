@@ -16,7 +16,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(MessageOriginConverter))]
-public abstract class MessageOrigin
+public abstract partial class MessageOrigin
 {
     /// <summary>
     /// Type of the message origin

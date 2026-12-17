@@ -15,7 +15,7 @@ namespace Telegram.BotAPI.AvailableTypes;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(ReactionTypeConverter))]
-public abstract class ReactionType
+public abstract partial class ReactionType
 {
     /// <summary>
     /// Type of the reaction
