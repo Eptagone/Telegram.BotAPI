@@ -2,6 +2,7 @@
 // Licensed under the MIT License, See LICENCE in the project root for license information.
 
 using System.Collections;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -165,7 +166,8 @@ public partial class TelegramBotClient : ITelegramBotClient
 
                 if (item.Value.GetType().IsPrimitive || item.Value is string)
                 {
-                    content.Add(new StringContent(item.Value.ToString()), item.Key);
+                    string text = Convert.ToString(item.Value, CultureInfo.InvariantCulture);
+                    content.Add(new StringContent(text), item.Key);
                 }
                 else
                 {
@@ -211,7 +213,8 @@ public partial class TelegramBotClient : ITelegramBotClient
                 {
                     if (value.GetType().IsPrimitive || value is string)
                     {
-                        content.Add(new StringContent(value.ToString()), jsonAttribute.Name);
+                        string text = Convert.ToString(value, CultureInfo.InvariantCulture);
+                        content.Add(new StringContent(text), jsonAttribute.Name);
                     }
                     else if (value is InputFile inputFile)
                     {
